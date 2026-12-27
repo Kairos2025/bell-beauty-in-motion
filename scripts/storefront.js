@@ -1,7 +1,8 @@
-/* Minimalist, quiet-luxury storefront logic for BELL — Beauty in Motion */
+/* Alive, mobile-first, quiet-luxury storefront logic for BELL — Beauty in Motion */
 (function () {
   const S = window.BellStore;
   const esc = S.escapeHtml;
+  const DEFAULT_WA = '243971854123';
 
   const state = {
     category: 'All',
@@ -17,6 +18,11 @@
   let settings = S.getSettings();
   let bag = S.getBag();
 
+  function getWaNumber() {
+    const clean = String(settings.whatsapp || '').replace(/[^\d]/g, '');
+    return clean || DEFAULT_WA;
+  }
+
   function syncDefaults() {
     inventory.forEach((p) => {
       if (!state.selectedColorBySku[p.sku] || !p.colors.some((c) => c.id === state.selectedColorBySku[p.sku])) {
@@ -24,6 +30,38 @@
         state.selectedColorBySku[p.sku] = (firstInStock || p.colors[0]).id;
       }
     });
+  }
+
+  function initDeliveryDateDefault() {
+    const dateInput = document.getElementById('del-date');
+    if (!dateInput) return;
+    const today = new Date();
+    const minStr = today.toISOString().slice(0, 10);
+    dateInput.min = minStr;
+    if (!dateInput.value) {
+      const tomorrow = new Date(today.getTime() + 86400000);
+      dateInput.value = tomorrow.toISOString().slice(0, 10);
+    }
+  }
+
+  function initScrollReveal() {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('visible'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    els.forEach((el) => io.observe(el));
   }
 
   function renderCategories() {
@@ -85,7 +123,7 @@
     }
 
     grid.innerHTML = filtered
-      .map((p) => {
+      .map((p, idx) => {
         const total = S.getProductTotal(p);
         const selColor = p.colors.find((c) => c.id === state.selectedColorBySku[p.sku]) || p.colors[0];
         const colorTotal = S.getColorTotal(selColor);
@@ -118,11 +156,12 @@
         }).join('');
 
         return `
-        <article class="product-card-min ${isModelSoldOut ? 'is-sold-out' : ''}">
+        <article class="product-card-min reveal ${isModelSoldOut ? 'is-sold-out' : ''}" style="transition-delay:${(idx % 3) * 70}ms;">
           <div class="product-media-min" data-open-sku="${esc(p.sku)}">
             <img class="primary-img" src="${esc(p.catalogImage)}" alt="${esc(p.name)}" loading="lazy" />
             ${p.hoverImage ? `<img class="hover-img" src="${esc(p.hoverImage)}" alt="${esc(p.name)} look" loading="lazy" />` : ''}
             ${cornerBadge}
+            <div class="quick-tap-hint">${isModelSoldOut ? 'Sold Out' : 'Quick View'}</div>
           </div>
           <div class="product-info-min">
             <div class="product-row-min">
@@ -150,6 +189,8 @@
     grid.querySelectorAll('[data-open-sku]').forEach((el) => {
       el.addEventListener('click', () => openModal(el.dataset.openSku));
     });
+
+    initScrollReveal();
   }
 
   function openModal(sku) {
@@ -261,6 +302,7 @@
     renderBag();
     closeModal();
     openBag();
+    S.showToast('Added — choose your delivery window below.');
   }
 
   function validateBagAgainstStock() {
@@ -278,13 +320,19 @@
     const count = bag.reduce((sum, i) => sum + i.qty, 0);
     document.querySelectorAll('.bag-count').forEach((el) => (el.textContent = count));
 
+    const floatBar = document.getElementById('floating-bag-bar');
+    if (floatBar) floatBar.classList.toggle('show', count > 0);
+
+    const deliverySec = document.getElementById('delivery-section');
+    if (deliverySec) deliverySec.style.display = bag.length ? 'block' : 'none';
+
     const container = document.getElementById('bag-items');
     if (!container) return;
 
     if (!bag.length) {
-      container.innerHTML = `<div style="text-align:center;padding:3.5rem 1rem;color:var(--ink-muted);">
-        <p style="font-family:var(--font-serif);font-style:italic;font-size:1.5rem;margin:0 0 0.4rem;">Your bag is empty.</p>
-        <p style="font-size:0.82rem;margin:0;">Select a studio piece to begin.</p>
+      container.innerHTML = `<div style="text-align:center;padding:3rem 1rem;color:var(--ink-muted);">
+        <p style="font-family:var(--font-serif);font-style:italic;font-size:1.55rem;margin:0 0 0.4rem;">Your bag is empty.</p>
+        <p style="font-size:0.84rem;margin:0;">Select a studio piece to schedule delivery.</p>
       </div>`;
       document.getElementById('bag-subtotal').textContent = S.formatMoney(0, settings);
       return;
@@ -353,22 +401,56 @@
     });
   }
 
-  function buildOrderMessage() {
+  function getDeliveryDetails() {
+    return {
+      name: (document.getElementById('del-name')?.value || '').trim(),
+      phone: (document.getElementById('del-phone')?.value || '').trim(),
+      address: (document.getElementById('del-address')?.value || '').trim(),
+      date: (document.getElementById('del-date')?.value || '').trim(),
+      time: (document.getElementById('del-time')?.value || '').trim(),
+      note: (document.getElementById('del-note')?.value || '').trim()
+    };
+  }
+
+  function generateOrderRef() {
+    const num = Math.floor(1000 + Math.random() * 9000);
+    return `BELL-${num}`;
+  }
+
+  function buildOrderMessage(ref, d) {
     let total = 0;
-    const lines = ['Hi BELL — Beauty in Motion! I would like to reserve:'];
+    const lines = [
+      `✨ NEW BELL ORDER — ${ref}`,
+      'BELL — Beauty in Motion',
+      '────────────────────'
+    ];
     bag.forEach((item) => {
       const p = inventory.find((x) => x.sku === item.sku);
       if (!p) return;
       const c = p.colors.find((x) => x.id === item.colorId);
       const lineTotal = p.price * item.qty;
       total += lineTotal;
-      lines.push(`• ${p.name} (${p.sku}) | ${c ? c.name : item.colorId} | Size ${item.size} × ${item.qty} (${S.formatMoney(lineTotal, settings)})`);
+      lines.push(`• ${p.name} (${p.sku})`);
+      lines.push(`  ${c ? c.name : item.colorId} | Size ${item.size} × ${item.qty} — ${S.formatMoney(lineTotal, settings)}`);
     });
-    lines.push(`Total: ${S.formatMoney(total, settings)}`);
+    lines.push('────────────────────');
+    lines.push(`Subtotal: ${S.formatMoney(total, settings)}`);
+    if (d && (d.name || d.address)) {
+      lines.push('');
+      lines.push('📍 DELIVERY DETAILS');
+      if (d.name) lines.push(`Name: ${d.name}`);
+      if (d.phone) lines.push(`Phone: ${d.phone}`);
+      if (d.address) lines.push(`Where: ${d.address}`);
+      if (d.date) lines.push(`When: ${d.date} · ${d.time}`);
+      if (d.note) lines.push(`Note: ${d.note}`);
+    }
+    lines.push('');
+    lines.push('Sent from BELL storefront 🤍');
     return lines.join('\n');
   }
 
   function openBag() {
+    initDeliveryDateDefault();
     document.getElementById('bag-drawer-backdrop').classList.add('open');
   }
 
@@ -380,8 +462,8 @@
     const grid = document.getElementById('lookbook-grid');
     if (!grid) return;
     grid.innerHTML = window.BELL_LOOKBOOK.map(
-      (item) => `
-      <div class="lookbook-item ${item.wide ? 'wide' : ''}" data-lb-src="${esc(item.src)}" data-lb-cap="${esc(item.caption)}">
+      (item, idx) => `
+      <div class="lookbook-item reveal ${item.wide ? 'wide' : ''}" style="transition-delay:${(idx % 4) * 55}ms;" data-lb-src="${esc(item.src)}" data-lb-cap="${esc(item.caption)}">
         <img src="${esc(item.src)}" alt="${esc(item.caption)}" loading="lazy" />
       </div>`
     ).join('');
@@ -395,9 +477,21 @@
         lbBackdrop.classList.add('open');
       });
     });
+    initScrollReveal();
   }
 
   function wireEvents() {
+    // Mobile menu
+    const mBackdrop = document.getElementById('mobile-nav-backdrop');
+    document.getElementById('mobile-menu-btn')?.addEventListener('click', () => mBackdrop?.classList.add('open'));
+    document.getElementById('mobile-nav-close')?.addEventListener('click', () => mBackdrop?.classList.remove('open'));
+    mBackdrop?.addEventListener('click', (e) => {
+      if (e.target === mBackdrop) mBackdrop.classList.remove('open');
+    });
+    document.querySelectorAll('.m-nav-link').forEach((a) => {
+      a.addEventListener('click', () => mBackdrop?.classList.remove('open'));
+    });
+
     document.getElementById('size-filter')?.addEventListener('change', (e) => {
       state.sizeFilter = e.target.value;
       renderProducts();
@@ -416,6 +510,7 @@
     });
 
     document.getElementById('open-bag-btn')?.addEventListener('click', openBag);
+    document.getElementById('floating-bag-bar')?.addEventListener('click', openBag);
     document.getElementById('close-bag-btn')?.addEventListener('click', closeBag);
     document.getElementById('bag-drawer-backdrop')?.addEventListener('click', (e) => {
       if (e.target.id === 'bag-drawer-backdrop') closeBag();
@@ -426,7 +521,7 @@
         S.showToast('Your bag is empty.');
         return;
       }
-      const msg = buildOrderMessage();
+      const msg = buildOrderMessage(generateOrderRef(), getDeliveryDetails());
       if (navigator.clipboard?.writeText) {
         navigator.clipboard.writeText(msg).then(() => S.showToast('Order summary copied.'));
       } else {
@@ -434,15 +529,46 @@
       }
     });
 
+    // Special Order Confirmation + WhatsApp Dispatch
     document.getElementById('whatsapp-order-btn')?.addEventListener('click', () => {
       if (!bag.length) {
         S.showToast('Your bag is empty.');
         return;
       }
-      const msg = encodeURIComponent(buildOrderMessage());
-      const cleanPhone = String(settings.whatsapp || '').replace(/[^\d]/g, '');
-      const url = cleanPhone ? `https://wa.me/${cleanPhone}?text=${msg}` : `https://wa.me/?text=${msg}`;
-      window.open(url, '_blank', 'noopener');
+      const d = getDeliveryDetails();
+      if (!d.name || !d.phone || !d.address || !d.date) {
+        S.showToast('Please fill in your name, phone, delivery location & date.');
+        document.getElementById('delivery-section')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (!d.name) document.getElementById('del-name')?.focus();
+        else if (!d.phone) document.getElementById('del-phone')?.focus();
+        else if (!d.address) document.getElementById('del-address')?.focus();
+        else if (!d.date) document.getElementById('del-date')?.focus();
+        return;
+      }
+
+      const ref = generateOrderRef();
+      const msg = buildOrderMessage(ref, d);
+      const waUrl = `https://wa.me/${getWaNumber()}?text=${encodeURIComponent(msg)}`;
+
+      // Populate special confirmation overlay
+      document.getElementById('confirm-ref').textContent = ref;
+      document.getElementById('confirm-name').textContent = d.name.split(' ')[0];
+      document.getElementById('confirm-wa-link').href = waUrl;
+      document.getElementById('confirm-details').innerHTML = `
+        <div><strong>Where:</strong> ${esc(d.address)}</div>
+        <div><strong>When:</strong> ${esc(d.date)} · ${esc(d.time)}</div>
+        <div><strong>Contact:</strong> ${esc(d.phone)}</div>
+        ${d.note ? `<div><strong>Note:</strong> ${esc(d.note)}</div>` : ''}`;
+
+      closeBag();
+      document.getElementById('order-confirm-backdrop').classList.add('open');
+      window.open(waUrl, '_blank', 'noopener');
+    });
+
+    const confirmBackdrop = document.getElementById('order-confirm-backdrop');
+    document.getElementById('confirm-close-btn')?.addEventListener('click', () => confirmBackdrop?.classList.remove('open'));
+    confirmBackdrop?.addEventListener('click', (e) => {
+      if (e.target === confirmBackdrop) confirmBackdrop.classList.remove('open');
     });
 
     const lbBackdrop = document.getElementById('lightbox-backdrop');
@@ -455,6 +581,8 @@
       if (e.key === 'Escape') {
         closeModal();
         closeBag();
+        mBackdrop?.classList.remove('open');
+        confirmBackdrop?.classList.remove('open');
         lbBackdrop?.classList.remove('open');
       }
     });
@@ -472,9 +600,11 @@
     });
   }
 
+  initDeliveryDateDefault();
   renderCategories();
   renderProducts();
   renderBag();
   renderLookbook();
+  initScrollReveal();
   wireEvents();
 })();

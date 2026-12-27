@@ -4,8 +4,9 @@
  */
 window.BELL_DEFAULT_SETTINGS = {
   currency: 'KES',
-  whatsapp: '',
-  announcement: 'New Studio Drop · Live Stock Tracking · See exactly what is left or sold out in real time',
+  whatsapp: '+243 971 854 123',
+  instagram: 'https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr',
+  announcement: 'Beauty in Motion · Direct delivery across DRC · Order via WhatsApp +243 971 854 123',
   adminPin: '2026',
   lastUpdated: '2026-12-27T21:00:00Z'
 };
