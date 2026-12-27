@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chief Admin — BELL | Beauty in Motion</title>
+  <link rel="icon" type="image/svg+xml" href="assets/brand/03_website/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/03_website/favicon-32.png" />
+  <link rel="shortcut icon" href="assets/brand/03_website/favicon.ico" />
+  <link rel="apple-touch-icon" href="assets/brand/03_website/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body class="admin-body">
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-mark" aria-label="BELL Chief Admin">
+        <img src="assets/brand/03_website/header_logo_espresso.svg" alt="BELL — Beauty in Motion" class="brand-logo-img" />
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn-nav-admin">← View Live Storefront</a>
+        <button type="button" class="btn-sm" id="admin-logout-btn">Lock</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PIN Login Gate -->
+  <div class="admin-login-wrap" id="admin-login-view">
+    <form class="admin-login-card" id="admin-login-form">
+      <div class="section-kicker">BELL · Stock Control</div>
+      <h1>Chief Access</h1>
+      <p>Enter your Chief PIN to update stock quantities, mark items sold out, and manage prices.</p>
+      <input type="password" inputmode="numeric" id="admin-pin-field" class="admin-pin-input" placeholder="••••" autocomplete="current-password" aria-label="Chief PIN" />
+      <div id="login-error" style="color:var(--stock-out-fg);font-size:0.8rem;min-height:1.2rem;margin-bottom:0.65rem;"></div>
+      <button type="submit" class="btn-primary" style="width:100%;">Unlock Inventory</button>
+      <p style="font-size:0.74rem;color:var(--ink-subtle);margin-top:1rem;margin-bottom:0;">Default PIN: <strong>2026</strong></p>
+    </form>
+  </div>
+
+  <!-- Main Admin Workspace -->
+  <main class="container admin-shell" id="admin-app-view" style="display:none;">
+    <div class="admin-topbar">
+      <div>
+        <div class="section-kicker">Live Inventory Control</div>
+        <h1>Chief Stock Dashboard</h1>
+        <div id="last-updated-label" style="font-size:0.78rem;color:var(--ink-subtle);margin-top:0.3rem;"></div>
+      </div>
+      <div class="admin-actions-bar">
+        <button type="button" class="btn-sm" id="export-json-btn">Export JSON</button>
+        <label class="btn-sm" style="cursor:pointer;">
+          Import JSON
+          <input type="file" id="import-json-input" accept="application/json" style="display:none;" />
+        </label>
+        <button type="button" class="btn-sm danger" id="reset-pdf-btn">Reset to PDF Default</button>
+        <a href="index.html" class="btn-primary" style="padding:0.5rem 1rem;">Preview Store</a>
+      </div>
+    </div>
+
+    <div class="admin-kpi-grid">
+      <div class="kpi-card">
+        <div class="k-label">Total Pieces Remaining</div>
+        <div class="k-val" id="kpi-total">0</div>
+      </div>
+      <div class="kpi-card k-in">
+        <div class="k-label">In-Stock Size Variants</div>
+        <div class="k-val" id="kpi-in">0</div>
+      </div>
+      <div class="kpi-card k-low">
+        <div class="k-label">Low Stock (1 Left)</div>
+        <div class="k-val" id="kpi-low">0</div>
+      </div>
+      <div class="kpi-card k-out">
+        <div class="k-label">Sold Out Variants (0)</div>
+        <div class="k-val" id="kpi-out">0</div>
+      </div>
+    </div>
+
+    <div class="admin-notice">
+      <span>
+        <strong>PDF Check Note:</strong> Supplier PDF cover states <strong>105 pcs</strong>, while pages 2–8 detail tables sum to <strong>101 pcs</strong>. Storefront starts at <strong>101</strong> so no phantom stock is sold—adjust after physical count.
+      </span>
+      <a href="INVENTORY.md" style="text-decoration:underline;font-weight:700;">Read Ledger →</a>
+    </div>
+
+    <!-- Store Settings -->
+    <section class="settings-panel" aria-label="Storefront settings">
+      <label>
+        Currency Symbol
+        <input type="text" class="input-field" id="set-currency" placeholder="$" />
+      </label>
+      <label>
+        WhatsApp Order Number
+        <input type="text" class="input-field" id="set-whatsapp" placeholder="+250788000000" />
+      </label>
+      <label>
+        Chief PIN
+        <input type="text" class="input-field" id="set-pin" placeholder="2026" />
+      </label>
+      <button type="button" class="btn-primary" id="save-settings-btn" style="height:36px;">Save Settings</button>
+      <label style="grid-column:1 / -1;">
+        Top Announcement Banner
+        <input type="text" class="input-field" id="set-announcement" />
+      </label>
+    </section>
+
+    <!-- Admin Filter Bar -->
+    <div class="filter-toolbar">
+      <div class="filter-row">
+        <div class="chip-group">
+          <button type="button" class="chip active" data-admin-filter="All">All Models</button>
+          <button type="button" class="chip" data-admin-filter="HasOut">Has Out-of-Stock (0)</button>
+          <button type="button" class="chip" data-admin-filter="HasLow">Low Stock (1 Left)</button>
+          <button type="button" class="chip" data-admin-filter="SoldOut">Color Sold Out</button>
+        </div>
+        <input type="search" id="admin-search" class="input-field" placeholder="Filter SKU or color…" style="min-width:220px;" />
+      </div>
+    </div>
+
+    <!-- Editable Inventory Matrix -->
+    <div id="admin-models-list"></div>
+  </main>
+
+  <script src="scripts/data.js"></script>
+  <script src="scripts/store.js"></script>
+  <script src="scripts/admin.js"></script>
+</body>
+</html>
