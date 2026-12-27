@@ -1,11 +1,11 @@
-/* Alive, mobile-first, quiet-luxury storefront logic for BELL — Beauty in Motion */
+/* Logique boutique française, mobile-first et minimaliste — BELL Beauty in Motion */
 (function () {
   const S = window.BellStore;
   const esc = S.escapeHtml;
   const DEFAULT_WA = '243971854123';
 
   const state = {
-    category: 'All',
+    category: 'Tout',
     sizeFilter: 'All',
     availability: 'All',
     selectedColorBySku: {},
@@ -36,8 +36,7 @@
     const dateInput = document.getElementById('del-date');
     if (!dateInput) return;
     const today = new Date();
-    const minStr = today.toISOString().slice(0, 10);
-    dateInput.min = minStr;
+    dateInput.min = today.toISOString().slice(0, 10);
     if (!dateInput.value) {
       const tomorrow = new Date(today.getTime() + 86400000);
       dateInput.value = tomorrow.toISOString().slice(0, 10);
@@ -67,7 +66,7 @@
   function renderCategories() {
     const wrap = document.getElementById('category-chips');
     if (!wrap) return;
-    const cats = ['All', ...new Set(inventory.map((p) => p.category))];
+    const cats = ['Tout', ...new Set(inventory.map((p) => p.category))];
     wrap.innerHTML = cats
       .map(
         (cat) =>
@@ -84,7 +83,7 @@
   }
 
   function matchesFilters(p) {
-    if (state.category !== 'All' && p.category !== state.category) return false;
+    if (state.category !== 'Tout' && p.category !== state.category) return false;
     const total = S.getProductTotal(p);
     if (state.availability === 'In Stock') {
       if (total === 0) return false;
@@ -104,12 +103,12 @@
     if (!filtered.length) {
       grid.innerHTML = `
         <div class="empty-state">
-          <h3>Nothing available in this selection.</h3>
-          <p style="color:var(--ink-muted);margin:0 0 1.2rem;font-size:0.88rem;">Try viewing all sizes or another category.</p>
-          <button type="button" class="btn-secondary" id="clear-filters-btn">View All</button>
+          <h3>Aucun article dans cette sélection.</h3>
+          <p style="color:var(--ink-muted);margin:0 0 1.2rem;font-size:0.88rem;">Essayez toutes les tailles ou une autre catégorie.</p>
+          <button type="button" class="btn-secondary" id="clear-filters-btn">Tout voir</button>
         </div>`;
       document.getElementById('clear-filters-btn')?.addEventListener('click', () => {
-        state.category = 'All';
+        state.category = 'Tout';
         state.sizeFilter = 'All';
         state.availability = 'All';
         const sf = document.getElementById('size-filter');
@@ -131,9 +130,9 @@
         const isColorSoldOut = !isModelSoldOut && colorTotal === 0;
 
         const cornerBadge = isModelSoldOut
-          ? `<span class="min-badge out">Sold Out</span>`
+          ? `<span class="min-badge out">Épuisé</span>`
           : isColorSoldOut
-            ? `<span class="min-badge out">Shade Sold Out</span>`
+            ? `<span class="min-badge out">Couleur épuisée</span>`
             : '';
 
         const swatchesHtml = p.colors
@@ -142,8 +141,8 @@
             return `<button type="button"
               class="swatch-min ${c.id === selColor.id ? 'active' : ''} ${cTot === 0 ? 'is-empty' : ''}"
               style="background:${esc(c.hex)};"
-              title="${esc(c.name)}${cTot === 0 ? ' — Sold Out' : ''}"
-              aria-label="Select shade ${esc(c.name)}"
+              title="${esc(c.name)}${cTot === 0 ? ' — Épuisé' : ''}"
+              aria-label="Choisir la couleur ${esc(c.name)}"
               data-sku="${esc(p.sku)}"
               data-color="${esc(c.id)}"></button>`;
           })
@@ -152,16 +151,16 @@
         const sizesHtml = window.BELL_SIZES.map((sz) => {
           const qty = Math.max(0, Number(selColor.sizes[sz] || 0));
           const cls = qty === 0 ? 'empty' : '';
-          return `<span class="size-dot ${cls}" title="${qty === 0 ? `Size ${sz} sold out` : `Size ${sz} available`}">${sz}</span>`;
+          return `<span class="size-dot ${cls}" title="${qty === 0 ? `Taille ${sz} épuisée` : `Taille ${sz} disponible`}">${sz}</span>`;
         }).join('');
 
         return `
         <article class="product-card-min reveal ${isModelSoldOut ? 'is-sold-out' : ''}" style="transition-delay:${(idx % 3) * 70}ms;">
           <div class="product-media-min" data-open-sku="${esc(p.sku)}">
             <img class="primary-img" src="${esc(p.catalogImage)}" alt="${esc(p.name)}" loading="lazy" />
-            ${p.hoverImage ? `<img class="hover-img" src="${esc(p.hoverImage)}" alt="${esc(p.name)} look" loading="lazy" />` : ''}
+            ${p.hoverImage ? `<img class="hover-img" src="${esc(p.hoverImage)}" alt="${esc(p.name)} porté" loading="lazy" />` : ''}
             ${cornerBadge}
-            <div class="quick-tap-hint">${isModelSoldOut ? 'Sold Out' : 'Quick View'}</div>
+            <div class="quick-tap-hint">${isModelSoldOut ? 'Épuisé' : 'Aperçu rapide'}</div>
           </div>
           <div class="product-info-min">
             <div class="product-row-min">
@@ -224,13 +223,13 @@
     const alertEl = document.getElementById('modal-stock-alert');
     if (qty === 0) {
       alertEl.className = 'modal-stock-alert out';
-      alertEl.textContent = `Sold out in ${color.name}, Size ${state.modalSize}. Please choose another option.`;
+      alertEl.textContent = `Épuisé en ${color.name}, taille ${state.modalSize}. Veuillez choisir une autre option.`;
     } else if (qty === 1) {
       alertEl.className = 'modal-stock-alert low';
-      alertEl.textContent = `Only 1 piece left in ${color.name}, Size ${state.modalSize}.`;
+      alertEl.textContent = `Dernière pièce disponible en ${color.name}, taille ${state.modalSize}.`;
     } else {
       alertEl.className = 'modal-stock-alert in';
-      alertEl.textContent = `Available in ${color.name}, Size ${state.modalSize}.`;
+      alertEl.textContent = `Disponible en ${color.name}, taille ${state.modalSize}.`;
     }
 
     const swatches = document.getElementById('modal-swatches');
@@ -240,12 +239,12 @@
         return `<button type="button"
           class="swatch-min lg ${c.id === color.id ? 'active' : ''} ${cTot === 0 ? 'is-empty' : ''}"
           style="background:${esc(c.hex)};"
-          title="${esc(c.name)}${cTot === 0 ? ' — Sold Out' : ''}"
+          title="${esc(c.name)}${cTot === 0 ? ' — Épuisé' : ''}"
           data-m-color="${esc(c.id)}"></button>`;
       })
       .join('');
     document.getElementById('modal-color-name').textContent =
-      S.getColorTotal(color) === 0 ? `${color.name} (Sold Out)` : color.name;
+      S.getColorTotal(color) === 0 ? `${color.name} (Épuisé)` : color.name;
     swatches.querySelectorAll('button').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.modalColorId = btn.dataset.mColor;
@@ -262,7 +261,7 @@
         class="modal-size-btn ${state.modalSize === sz ? 'active' : ''} ${sQty === 0 ? 'empty' : ''}"
         data-m-size="${sz}">
         <span>${sz}</span>
-        <small>${sQty === 0 ? 'Sold out' : sQty === 1 ? 'Last one' : 'Available'}</small>
+        <small>${sQty === 0 ? 'Épuisé' : sQty === 1 ? 'Dernière' : 'Dispo'}</small>
       </button>`;
     }).join('');
     sizes.querySelectorAll('button').forEach((btn) => {
@@ -275,23 +274,23 @@
     const addBtn = document.getElementById('modal-add-btn');
     if (qty === 0) {
       addBtn.disabled = true;
-      addBtn.textContent = 'Sold Out';
+      addBtn.textContent = 'Épuisé';
     } else {
       addBtn.disabled = false;
-      addBtn.textContent = `Add to Bag · ${S.formatMoney(product.price, settings)}`;
+      addBtn.textContent = `Ajouter au panier · ${S.formatMoney(product.price, settings)}`;
     }
   }
 
   function addToBag(sku, colorId, size) {
     const avail = S.getStockQty(inventory, sku, colorId, size);
     if (avail <= 0) {
-      S.showToast('This size is currently sold out.');
+      S.showToast('Cette taille est actuellement épuisée.');
       return;
     }
     const existing = bag.find((i) => i.sku === sku && i.colorId === colorId && i.size === size);
     if (existing) {
       if (existing.qty >= avail) {
-        S.showToast('Maximum available quantity added.');
+        S.showToast('Quantité maximale disponible ajoutée.');
         return;
       }
       existing.qty += 1;
@@ -302,7 +301,7 @@
     renderBag();
     closeModal();
     openBag();
-    S.showToast('Added — choose your delivery window below.');
+    S.showToast('Ajouté — choisissez votre créneau de livraison.');
   }
 
   function validateBagAgainstStock() {
@@ -331,8 +330,8 @@
 
     if (!bag.length) {
       container.innerHTML = `<div style="text-align:center;padding:3rem 1rem;color:var(--ink-muted);">
-        <p style="font-family:var(--font-serif);font-style:italic;font-size:1.55rem;margin:0 0 0.4rem;">Your bag is empty.</p>
-        <p style="font-size:0.84rem;margin:0;">Select a studio piece to schedule delivery.</p>
+        <p style="font-family:var(--font-serif);font-style:italic;font-size:1.55rem;margin:0 0 0.4rem;">Votre panier est vide.</p>
+        <p style="font-size:0.84rem;margin:0;">Choisissez une pièce studio pour programmer la livraison.</p>
       </div>`;
       document.getElementById('bag-subtotal').textContent = S.formatMoney(0, settings);
       return;
@@ -350,15 +349,15 @@
           <img src="${esc(product.catalogImage)}" alt="${esc(product.name)}" />
           <div class="bag-item-meta">
             <h4>${esc(product.name)}</h4>
-            <p>${esc(color ? color.name : item.colorId)} · Size ${esc(item.size)}</p>
+            <p>${esc(color ? color.name : item.colorId)} · Taille ${esc(item.size)}</p>
             <p style="color:var(--ink-subtle);font-size:0.74rem;margin-top:2px;">${esc(S.formatMoney(product.price, settings))}</p>
             <div class="bag-qty-row">
               <div class="stepper">
-                <button type="button" data-bag-dec="${idx}" aria-label="Decrease quantity">−</button>
+                <button type="button" data-bag-dec="${idx}" aria-label="Diminuer la quantité">−</button>
                 <span>${item.qty}</span>
-                <button type="button" data-bag-inc="${idx}" aria-label="Increase quantity">+</button>
+                <button type="button" data-bag-inc="${idx}" aria-label="Augmenter la quantité">+</button>
               </div>
-              <button type="button" class="btn-text" data-bag-rm="${idx}">Remove</button>
+              <button type="button" class="btn-text" data-bag-rm="${idx}">Retirer</button>
             </div>
           </div>
         </div>`;
@@ -383,7 +382,7 @@
         const item = bag[idx];
         const avail = S.getStockQty(inventory, item.sku, item.colorId, item.size);
         if (item.qty >= avail) {
-          S.showToast('Maximum available quantity added.');
+          S.showToast('Quantité maximale disponible ajoutée.');
           return;
         }
         item.qty += 1;
@@ -413,14 +412,13 @@
   }
 
   function generateOrderRef() {
-    const num = Math.floor(1000 + Math.random() * 9000);
-    return `BELL-${num}`;
+    return `BELL-${Math.floor(1000 + Math.random() * 9000)}`;
   }
 
   function buildOrderMessage(ref, d) {
     let total = 0;
     const lines = [
-      `✨ NEW BELL ORDER — ${ref}`,
+      `✨ NOUVELLE COMMANDE BELL — ${ref}`,
       'BELL — Beauty in Motion',
       '────────────────────'
     ];
@@ -431,21 +429,21 @@
       const lineTotal = p.price * item.qty;
       total += lineTotal;
       lines.push(`• ${p.name} (${p.sku})`);
-      lines.push(`  ${c ? c.name : item.colorId} | Size ${item.size} × ${item.qty} — ${S.formatMoney(lineTotal, settings)}`);
+      lines.push(`  ${c ? c.name : item.colorId} | Taille ${item.size} × ${item.qty} — ${S.formatMoney(lineTotal, settings)}`);
     });
     lines.push('────────────────────');
-    lines.push(`Subtotal: ${S.formatMoney(total, settings)}`);
+    lines.push(`Sous-total : ${S.formatMoney(total, settings)}`);
     if (d && (d.name || d.address)) {
       lines.push('');
-      lines.push('📍 DELIVERY DETAILS');
-      if (d.name) lines.push(`Name: ${d.name}`);
-      if (d.phone) lines.push(`Phone: ${d.phone}`);
-      if (d.address) lines.push(`Where: ${d.address}`);
-      if (d.date) lines.push(`When: ${d.date} · ${d.time}`);
-      if (d.note) lines.push(`Note: ${d.note}`);
+      lines.push('📍 DÉTAILS DE LIVRAISON');
+      if (d.name) lines.push(`Nom : ${d.name}`);
+      if (d.phone) lines.push(`Téléphone : ${d.phone}`);
+      if (d.address) lines.push(`Où : ${d.address}`);
+      if (d.date) lines.push(`Quand : ${d.date} · ${d.time}`);
+      if (d.note) lines.push(`Note : ${d.note}`);
     }
     lines.push('');
-    lines.push('Sent from BELL storefront 🤍');
+    lines.push('Envoyé depuis la boutique BELL 🤍');
     return lines.join('\n');
   }
 
@@ -481,7 +479,6 @@
   }
 
   function wireEvents() {
-    // Mobile menu
     const mBackdrop = document.getElementById('mobile-nav-backdrop');
     document.getElementById('mobile-menu-btn')?.addEventListener('click', () => mBackdrop?.classList.add('open'));
     document.getElementById('mobile-nav-close')?.addEventListener('click', () => mBackdrop?.classList.remove('open'));
@@ -518,26 +515,25 @@
 
     document.getElementById('copy-order-btn')?.addEventListener('click', () => {
       if (!bag.length) {
-        S.showToast('Your bag is empty.');
+        S.showToast('Votre panier est vide.');
         return;
       }
       const msg = buildOrderMessage(generateOrderRef(), getDeliveryDetails());
       if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(msg).then(() => S.showToast('Order summary copied.'));
+        navigator.clipboard.writeText(msg).then(() => S.showToast('Récapitulatif copié.'));
       } else {
-        window.prompt('Copy your order summary:', msg);
+        window.prompt('Copiez votre commande :', msg);
       }
     });
 
-    // Special Order Confirmation + WhatsApp Dispatch
     document.getElementById('whatsapp-order-btn')?.addEventListener('click', () => {
       if (!bag.length) {
-        S.showToast('Your bag is empty.');
+        S.showToast('Votre panier est vide.');
         return;
       }
       const d = getDeliveryDetails();
       if (!d.name || !d.phone || !d.address || !d.date) {
-        S.showToast('Please fill in your name, phone, delivery location & date.');
+        S.showToast('Veuillez renseigner nom, téléphone, adresse et date.');
         document.getElementById('delivery-section')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         if (!d.name) document.getElementById('del-name')?.focus();
         else if (!d.phone) document.getElementById('del-phone')?.focus();
@@ -550,15 +546,14 @@
       const msg = buildOrderMessage(ref, d);
       const waUrl = `https://wa.me/${getWaNumber()}?text=${encodeURIComponent(msg)}`;
 
-      // Populate special confirmation overlay
       document.getElementById('confirm-ref').textContent = ref;
       document.getElementById('confirm-name').textContent = d.name.split(' ')[0];
       document.getElementById('confirm-wa-link').href = waUrl;
       document.getElementById('confirm-details').innerHTML = `
-        <div><strong>Where:</strong> ${esc(d.address)}</div>
-        <div><strong>When:</strong> ${esc(d.date)} · ${esc(d.time)}</div>
-        <div><strong>Contact:</strong> ${esc(d.phone)}</div>
-        ${d.note ? `<div><strong>Note:</strong> ${esc(d.note)}</div>` : ''}`;
+        <div><strong>Où :</strong> ${esc(d.address)}</div>
+        <div><strong>Quand :</strong> ${esc(d.date)} · ${esc(d.time)}</div>
+        <div><strong>Contact :</strong> ${esc(d.phone)}</div>
+        ${d.note ? `<div><strong>Note :</strong> ${esc(d.note)}</div>` : ''}`;
 
       closeBag();
       document.getElementById('order-confirm-backdrop').classList.add('open');

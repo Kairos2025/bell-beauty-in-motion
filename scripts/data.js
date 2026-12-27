@@ -1,12 +1,11 @@
-/* Verified initial inventory seed transcribed from bell piictures .pdf
- * Note: Cover page states 105 pcs; exact detail tables (pages 2–8) sum to 101 pcs.
- * Storefront initializes with exact verified detail sums (101) to avoid phantom stock.
+/* Données initiales vérifiées transcrites de bell piictures .pdf
+ * Note : La couverture indique 105 pièces ; les tableaux détaillés (pages 2–8) totalisent 101 pièces.
  */
 window.BELL_DEFAULT_SETTINGS = {
   currency: 'KES',
   whatsapp: '+243 971 854 123',
   instagram: 'https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr',
-  announcement: 'Beauty in Motion · Direct delivery across DRC · Order via WhatsApp +243 971 854 123',
+  announcement: 'Beauty in Motion · Livraison personnalisée en RDC · WhatsApp +243 971 854 123',
   adminPin: '2026',
   lastUpdated: '2026-12-27T21:00:00Z'
 };
@@ -16,11 +15,11 @@ window.BELL_SIZES = ['S', 'M', 'L', 'XL'];
 window.BELL_SEED_INVENTORY = [
   {
     sku: 'TZ5112-10',
-    name: 'Zip Sculpt Shorts Set',
-    category: 'Zip Sets',
-    technology: 'Seamless Knit',
+    name: 'Ensemble Short Zippé Sculptant',
+    category: 'Ensembles Zippés',
+    technology: 'Maille Sans Couture',
     price: 45,
-    description: 'High-neck sculpting zip jacket paired with contour bike shorts in breathable, second-skin seamless knit.',
+    description: 'Veste zippée col montant associée à un cycliste gainant en maille seconde peau respirante.',
     catalogImage: 'assets/catalog/tz5112-10.jpeg',
     hoverImage: 'assets/campaign/trio-shorts-sets.jpg',
     colors: [
@@ -33,11 +32,11 @@ window.BELL_SEED_INVENTORY = [
   },
   {
     sku: 'TZ5529',
-    name: 'Halter Capri Set',
-    category: 'Capri & Halter',
-    technology: 'Contour Seam',
+    name: 'Ensemble Dos Nu & Capri',
+    category: 'Capri & Dos Nu',
+    technology: 'Coutures Gainantes',
     price: 48,
-    description: 'Soft-touch halter top and high-waist capri leggings engineered for Pilates, yoga, and effortless studio days.',
+    description: 'Haut dos nu ultra-doux et legging capri taille haute pensés pour le Pilates, le yoga et vos journées actives.',
     catalogImage: 'assets/catalog/tz5529.jpeg',
     hoverImage: 'assets/campaign/group-tank-sets.jpg',
     colors: [
@@ -51,11 +50,11 @@ window.BELL_SEED_INVENTORY = [
   },
   {
     sku: 'TZ5112-9',
-    name: 'Zip Sculpt Flare Set',
-    category: 'Zip Sets',
-    technology: 'Seamless Knit',
+    name: 'Ensemble Zippé Évasé',
+    category: 'Ensembles Zippés',
+    technology: 'Maille Sans Couture',
     price: 52,
-    description: 'Full-length zip-front crop paired with elongating flared leggings—our signature studio-to-coffee-run silhouette.',
+    description: 'Veste zippée ajustée et pantalon évasé qui allonge la silhouette — notre signature du studio au café.',
     catalogImage: 'assets/catalog/tz5112-9.jpeg',
     hoverImage: 'assets/campaign/black-zip-ball-side.jpg',
     colors: [
@@ -68,11 +67,11 @@ window.BELL_SEED_INVENTORY = [
   },
   {
     sku: 'FLT2134-1',
-    name: 'Contrast Tennis Dress',
-    category: 'Tennis Dress',
-    technology: 'Tailored Knit',
+    name: 'Robe Tennis Contrastée',
+    category: 'Robe Tennis',
+    technology: 'Maille Structurée',
     price: 55,
-    description: 'Crisp tennis-core mini dress featuring sleek contrast piping and a fluid side slit for effortless movement.',
+    description: 'Robe tennis épurée avec liseré contrasté et fente latérale fluide pour bouger avec élégance.',
     catalogImage: 'assets/catalog/flt2134-1.jpeg',
     hoverImage: 'assets/campaign/cream-short-ball.jpg',
     colors: [
@@ -85,11 +84,11 @@ window.BELL_SEED_INVENTORY = [
   },
   {
     sku: 'TZ5529-19',
-    name: 'Halter Wide-Leg Set',
-    category: 'Wide-Leg',
-    technology: 'Contour Seam',
+    name: 'Ensemble Dos Nu Pantalon Large',
+    category: 'Pantalon Large',
+    technology: 'Coutures Gainantes',
     price: 54,
-    description: 'Sculpted halter crop matched with flowing wide-leg lounge pants built for stretch sessions and softgirl errands.',
+    description: 'Top dos nu sculptant et pantalon fluide taille haute pour vos séances d’étirements et sorties chic.',
     catalogImage: 'assets/catalog/tz5529-19.jpeg',
     hoverImage: 'assets/campaign/blush-tank-bag.jpg',
     colors: [
@@ -103,11 +102,11 @@ window.BELL_SEED_INVENTORY = [
   },
   {
     sku: 'TZ8793-12',
-    name: 'Boat-Neck Capri Set',
-    category: 'Capri & Halter',
-    technology: 'Contour Seam',
+    name: 'Ensemble Col Bateau & Capri',
+    category: 'Capri & Dos Nu',
+    technology: 'Coutures Gainantes',
     price: 49,
-    description: 'Minimalist boat-neck half-sleeve crop paired with sculpting capris for polished studio elegance.',
+    description: 'Crop top col bateau manches mi-longues et legging capri sculptant à l’allure minimaliste.',
     catalogImage: 'assets/catalog/tz8793-12.jpeg',
     hoverImage: 'assets/campaign/cream-seam-mat.jpg',
     colors: [
@@ -121,11 +120,11 @@ window.BELL_SEED_INVENTORY = [
   },
   {
     sku: 'TZ5558',
-    name: 'Foldover Wide-Leg Set',
-    category: 'Wide-Leg',
-    technology: 'Contour Seam',
+    name: 'Ensemble Taille Rabattue Large',
+    category: 'Pantalon Large',
+    technology: 'Coutures Gainantes',
     price: 54,
-    description: 'Racerback strappy tank teamed with soft foldover-waist wide-leg pants in bold, studio-ready tones.',
+    description: 'Débardeur dos nageur associé à un pantalon large taille rabattue ultra-confortable.',
     catalogImage: 'assets/catalog/tz5558.jpeg',
     hoverImage: 'assets/campaign/pink-logo-closeup.jpg',
     colors: [
@@ -138,20 +137,20 @@ window.BELL_SEED_INVENTORY = [
   }
 ];
 
-/* All 14 authentic BELL studio campaign photos from "bell pictures/" */
+/* Toutes les 14 photos studio officielles BELL */
 window.BELL_LOOKBOOK = [
-  { src: 'assets/campaign/group-earth-tones.jpg', caption: 'The Earth & Cream Zip Edit', wide: true },
-  { src: 'assets/campaign/sky-zip-flatlay-smile.jpg', caption: 'Beauty in Motion · Sky Zip Set' },
-  { src: 'assets/campaign/cream-seam-mat.jpg', caption: 'Sculpted Contrast Seam Jumpsuit' },
-  { src: 'assets/campaign/trio-shorts-sets.jpg', caption: 'Trio Studio Shorts · Noir, Pink & Cocoa', wide: true },
-  { src: 'assets/campaign/blush-tank-bag.jpg', caption: 'Post-Studio Coffee Run · Blush' },
-  { src: 'assets/campaign/navy-sleeveless-shorts.jpg', caption: 'Navy Sleeveless Zip Shorts' },
-  { src: 'assets/campaign/group-tank-sets.jpg', caption: 'The Full Tank Set Squad', wide: true },
-  { src: 'assets/campaign/pink-logo-closeup.jpg', caption: 'Signature BELL Logo Detail' },
-  { src: 'assets/campaign/cream-zip-detail.jpg', caption: 'Cream Zip-Front Profile' },
-  { src: 'assets/campaign/black-zip-ball-wide.jpg', caption: 'Noir Zip Flare · Studio Ball', wide: true },
-  { src: 'assets/campaign/black-zip-ball-side.jpg', caption: 'Noir Zip Side Study' },
-  { src: 'assets/campaign/cream-short-ball.jpg', caption: 'Cream Short-Sleeve Romper' },
-  { src: 'assets/campaign/sky-zip-flatlay-1.jpg', caption: 'Flatlay Ritual · Sky Zip' },
-  { src: 'assets/campaign/black-logo-closeup.jpg', caption: 'Crisp Tonal Stitching · Noir' }
+  { src: 'assets/campaign/group-earth-tones.jpg', caption: 'Édition Terre & Crème', wide: true },
+  { src: 'assets/campaign/sky-zip-flatlay-smile.jpg', caption: 'Beauty in Motion · Bleu Ciel' },
+  { src: 'assets/campaign/cream-seam-mat.jpg', caption: 'Combinaison Crème Coutures' },
+  { src: 'assets/campaign/trio-shorts-sets.jpg', caption: 'Trio Shorts · Noir, Rose & Cacao', wide: true },
+  { src: 'assets/campaign/blush-tank-bag.jpg', caption: 'Pause Café · Rose Poudré' },
+  { src: 'assets/campaign/navy-sleeveless-shorts.jpg', caption: 'Short Zippé Bleu Marine' },
+  { src: 'assets/campaign/group-tank-sets.jpg', caption: 'La Squad BELL', wide: true },
+  { src: 'assets/campaign/pink-logo-closeup.jpg', caption: 'Détail Logo BELL' },
+  { src: 'assets/campaign/cream-zip-detail.jpg', caption: 'Profil Zippé Crème' },
+  { src: 'assets/campaign/black-zip-ball-wide.jpg', caption: 'Évasé Noir · Studio', wide: true },
+  { src: 'assets/campaign/black-zip-ball-side.jpg', caption: 'Profil Zippé Noir' },
+  { src: 'assets/campaign/cream-short-ball.jpg', caption: 'Combi-short Crème' },
+  { src: 'assets/campaign/sky-zip-flatlay-1.jpg', caption: 'Rituel Studio · Bleu Ciel' },
+  { src: 'assets/campaign/black-logo-closeup.jpg', caption: 'Finition Noire BELL' }
 ];

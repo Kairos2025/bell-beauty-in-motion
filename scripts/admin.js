@@ -35,7 +35,7 @@
     document.getElementById('kpi-out').textContent = stats.outOfStockVariants;
     const upd = document.getElementById('last-updated-label');
     if (upd && settings.lastUpdated) {
-      upd.textContent = `Last updated: ${new Date(settings.lastUpdated).toLocaleString()}`;
+      upd.textContent = `Dernière mise à jour : ${new Date(settings.lastUpdated).toLocaleString('fr-FR')}`;
     }
   }
 
@@ -103,13 +103,13 @@
             ${cells}
             <td>
               <span class="badge ${cTot === 0 ? 'badge-out' : cTot <= 2 ? 'badge-low' : 'badge-in'}">
-                ${cTot === 0 ? 'Sold Out' : `${cTot} pcs`}
+                ${cTot === 0 ? 'Épuisé' : `${cTot} pcs`}
               </span>
             </td>
             <td>
               <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-                <button type="button" class="btn-sm" data-restock="${pIdx}:${cIdx}">+1 All</button>
-                <button type="button" class="btn-sm danger" data-zero="${pIdx}:${cIdx}">Sold Out (0)</button>
+                <button type="button" class="btn-sm" data-restock="${pIdx}:${cIdx}">+1 Tout</button>
+                <button type="button" class="btn-sm danger" data-zero="${pIdx}:${cIdx}">Épuisé (0)</button>
               </div>
             </td>
           </tr>`;
@@ -123,32 +123,32 @@
           <div class="admin-model-meta">
             <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
               <span class="badge badge-sku">${esc(product.sku)}</span>
-              <span class="badge ${badgeCls}">${pTotal === 0 ? 'Model Sold Out' : `${pTotal} total pcs`}</span>
+              <span class="badge ${badgeCls}">${pTotal === 0 ? 'Modèle Épuisé' : `${pTotal} pcs`}</span>
               <span style="font-size:0.76rem;color:var(--ink-subtle);">${esc(product.technology)}</span>
             </div>
             <div class="admin-meta-inputs">
-              <input class="input-field" style="min-width:210px;font-weight:700;" data-edit-name="${pIdx}" value="${esc(product.name)}" aria-label="Model name" />
+              <input class="input-field" style="min-width:210px;font-weight:700;" data-edit-name="${pIdx}" value="${esc(product.name)}" aria-label="Nom du modèle" />
               <label style="font-size:0.76rem;color:var(--ink-muted);display:flex;align-items:center;gap:0.35rem;">
-                Price (${esc(settings.currency)})
+                Prix (${esc(settings.currency)})
                 <input class="input-field" type="number" min="0" step="0.5" style="width:92px;" data-edit-price="${pIdx}" value="${Number(product.price)}" />
               </label>
             </div>
           </div>
           <div>
-            <button type="button" class="btn-sm danger" data-zero-model="${pIdx}">Mark Model 0</button>
+            <button type="button" class="btn-sm danger" data-zero-model="${pIdx}">Tout à 0</button>
           </div>
         </div>
         <div class="admin-table-wrap">
           <table class="admin-table">
             <thead>
               <tr>
-                <th>Colorway</th>
-                <th>Size S</th>
-                <th>Size M</th>
-                <th>Size L</th>
-                <th>Size XL</th>
-                <th>Status</th>
-                <th>Quick Actions</th>
+                <th>Couleur</th>
+                <th>Taille S</th>
+                <th>Taille M</th>
+                <th>Taille L</th>
+                <th>Taille XL</th>
+                <th>Statut</th>
+                <th>Actions rapides</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
@@ -249,7 +249,7 @@
         renderAuthGate();
         S.showToast('Welcome back, Chief.');
       } else {
-        document.getElementById('login-error').textContent = 'Incorrect PIN. Please try again.';
+        document.getElementById('login-error').textContent = 'Code PIN incorrect. Veuillez réessayer.';
       }
     });
 
