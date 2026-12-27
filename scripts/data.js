@@ -2,7 +2,7 @@
  * Note : La couverture indique 105 pièces ; les tableaux détaillés (pages 2–8) totalisent 101 pièces.
  */
 window.BELL_DEFAULT_SETTINGS = {
-  currency: 'KES',
+  currency: '$',
   whatsapp: '+243 971 854 123',
   instagram: 'https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr',
   announcement: 'Beauty in Motion · Livraison personnalisée en RDC · WhatsApp +243 971 854 123',

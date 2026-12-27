@@ -258,6 +258,7 @@
           <div id="modal-fabric" class="modal-kicker"></div>
           <h2 id="modal-title"></h2>
         </div>
+        <div class="modal-price" id="modal-price"></div>
         <p id="modal-desc" class="modal-desc"></p>
 
         <div>
@@ -331,9 +332,10 @@
       </div>
 
       <div class="drawer-foot">
-        <p style="margin:0;font-size:0.75rem;color:var(--ink-subtle);text-align:center;">
-          Tarif &amp; confirmation communiqués directement sur WhatsApp.
-        </p>
+        <div class="subtotal-line">
+          <span>Sous-total (USD)</span>
+          <span id="bag-subtotal">$0</span>
+        </div>
         <button type="button" class="btn-primary btn-tall" id="whatsapp-order-btn">Confirmer sur WhatsApp</button>
         <button type="button" class="btn-text" style="text-align:center;" id="copy-order-btn">Copier le récapitulatif</button>
       </div>
