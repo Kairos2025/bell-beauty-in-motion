@@ -249,7 +249,7 @@
         renderAuthGate();
         S.showToast('Welcome back, Chief.');
       } else {
-        document.getElementById('login-error').textContent = 'Incorrect PIN. Default PIN is 2026.';
+        document.getElementById('login-error').textContent = 'Incorrect PIN. Please try again.';
       }
     });
 

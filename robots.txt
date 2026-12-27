@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /*.md$
+Disallow: /scripts/data.js
+Disallow: /assets/brand/BELL_brand_book.pdf
+Disallow: /assets/brand/04_clothing/

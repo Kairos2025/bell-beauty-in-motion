@@ -1,4 +1,4 @@
-/* Interactive storefront logic for BELL — Beauty in Motion */
+/* Minimalist, quiet-luxury storefront logic for BELL — Beauty in Motion */
 (function () {
   const S = window.BellStore;
   const esc = S.escapeHtml;
@@ -7,7 +7,6 @@
     category: 'All',
     sizeFilter: 'All',
     availability: 'All',
-    search: '',
     selectedColorBySku: {},
     modalSku: null,
     modalColorId: null,
@@ -27,22 +26,6 @@
     });
   }
 
-  function renderMetrics() {
-    const stats = S.getStats(inventory);
-    const set = (id, val) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = val;
-    };
-    set('metric-models', stats.models);
-    set('metric-pieces', stats.totalPieces);
-    set('metric-low', stats.lowStockVariants);
-    set('metric-out', stats.outOfStockVariants);
-    set('hero-live-count', `${stats.totalPieces} pieces live right now`);
-
-    const ann = document.getElementById('announcement-text');
-    if (ann && settings.announcement) ann.textContent = settings.announcement;
-  }
-
   function renderCategories() {
     const wrap = document.getElementById('category-chips');
     if (!wrap) return;
@@ -50,7 +33,7 @@
     wrap.innerHTML = cats
       .map(
         (cat) =>
-          `<button type="button" class="chip ${state.category === cat ? 'active' : ''}" data-cat="${esc(cat)}">${esc(cat)}</button>`
+          `<button type="button" class="chip-min ${state.category === cat ? 'active' : ''}" data-cat="${esc(cat)}">${esc(cat)}</button>`
       )
       .join('');
     wrap.querySelectorAll('button').forEach((btn) => {
@@ -64,29 +47,12 @@
 
   function matchesFilters(p) {
     if (state.category !== 'All' && p.category !== state.category) return false;
-
     const total = S.getProductTotal(p);
-    if (state.availability === 'In Stock' && total === 0) return false;
-    if (state.availability === 'Sold Out' && total > 0) return false;
-    if (state.availability === 'Has Empty Sizes' && S.getProductOutCount(p) === 0) return false;
-
-    if (state.sizeFilter !== 'All') {
-      const hasAnyInSize = p.colors.some((c) => Number(c.sizes[state.sizeFilter] || 0) > 0);
-      if (state.availability === 'In Stock' && !hasAnyInSize) return false;
-    }
-
-    const q = state.search.trim().toLowerCase();
-    if (q) {
-      const haystack = [
-        p.sku,
-        p.name,
-        p.category,
-        p.technology,
-        ...p.colors.map((c) => c.name)
-      ]
-        .join(' ')
-        .toLowerCase();
-      if (!haystack.includes(q)) return false;
+    if (state.availability === 'In Stock') {
+      if (total === 0) return false;
+      if (state.sizeFilter !== 'All' && !p.colors.some((c) => Number(c.sizes[state.sizeFilter] || 0) > 0)) {
+        return false;
+      }
     }
     return true;
   }
@@ -97,58 +63,49 @@
     syncDefaults();
 
     const filtered = inventory.filter(matchesFilters);
-    const countEl = document.getElementById('catalog-result-count');
-    if (countEl) countEl.textContent = `${filtered.length} of ${inventory.length} models shown`;
-
     if (!filtered.length) {
       grid.innerHTML = `
         <div class="empty-state">
-          <h3>No matching pieces right now.</h3>
-          <p style="color:var(--ink-muted);margin:0 0 1rem;">Try clearing your filters or check back after the Chief updates stock.</p>
-          <button type="button" class="btn-secondary" id="clear-filters-btn">Show All Styles</button>
+          <h3>Nothing available in this selection.</h3>
+          <p style="color:var(--ink-muted);margin:0 0 1.2rem;font-size:0.88rem;">Try viewing all sizes or another category.</p>
+          <button type="button" class="btn-secondary" id="clear-filters-btn">View All</button>
         </div>`;
-      const btn = document.getElementById('clear-filters-btn');
-      if (btn) {
-        btn.addEventListener('click', () => {
-          state.category = 'All';
-          state.sizeFilter = 'All';
-          state.availability = 'All';
-          state.search = '';
-          const si = document.getElementById('search-input');
-          const sf = document.getElementById('size-filter');
-          const af = document.getElementById('availability-filter');
-          if (si) si.value = '';
-          if (sf) sf.value = 'All';
-          if (af) af.value = 'All';
-          renderCategories();
-          renderProducts();
-        });
-      }
+      document.getElementById('clear-filters-btn')?.addEventListener('click', () => {
+        state.category = 'All';
+        state.sizeFilter = 'All';
+        state.availability = 'All';
+        const sf = document.getElementById('size-filter');
+        const af = document.getElementById('availability-filter');
+        if (sf) sf.value = 'All';
+        if (af) af.value = 'All';
+        renderCategories();
+        renderProducts();
+      });
       return;
     }
 
     grid.innerHTML = filtered
       .map((p) => {
         const total = S.getProductTotal(p);
-        const selColorId = state.selectedColorBySku[p.sku];
-        const selColor = p.colors.find((c) => c.id === selColorId) || p.colors[0];
+        const selColor = p.colors.find((c) => c.id === state.selectedColorBySku[p.sku]) || p.colors[0];
         const colorTotal = S.getColorTotal(selColor);
         const isModelSoldOut = total === 0;
-        const statusBadge =
-          total === 0
-            ? `<span class="badge badge-out">Sold Out · 0 Left</span>`
-            : total <= 4
-              ? `<span class="badge badge-low">${total} Left</span>`
-              : `<span class="badge badge-in">${total} In Stock</span>`;
+        const isColorSoldOut = !isModelSoldOut && colorTotal === 0;
+
+        const cornerBadge = isModelSoldOut
+          ? `<span class="min-badge out">Sold Out</span>`
+          : isColorSoldOut
+            ? `<span class="min-badge out">Shade Sold Out</span>`
+            : '';
 
         const swatchesHtml = p.colors
           .map((c) => {
             const cTot = S.getColorTotal(c);
             return `<button type="button"
-              class="swatch-btn ${c.id === selColor.id ? 'active' : ''} ${cTot === 0 ? 'is-empty' : ''}"
+              class="swatch-min ${c.id === selColor.id ? 'active' : ''} ${cTot === 0 ? 'is-empty' : ''}"
               style="background:${esc(c.hex)};"
-              title="${esc(c.name)} — ${cTot === 0 ? 'SOLD OUT (0 left)' : `${cTot} left`}"
-              aria-label="Select color ${esc(c.name)}"
+              title="${esc(c.name)}${cTot === 0 ? ' — Sold Out' : ''}"
+              aria-label="Select shade ${esc(c.name)}"
               data-sku="${esc(p.sku)}"
               data-color="${esc(c.id)}"></button>`;
           })
@@ -156,58 +113,33 @@
 
         const sizesHtml = window.BELL_SIZES.map((sz) => {
           const qty = Math.max(0, Number(selColor.sizes[sz] || 0));
-          const cls = qty === 0 ? 'empty' : qty === 1 ? 'low' : '';
-          const note = qty === 0 ? 'None' : `${qty} left`;
-          return `<div class="size-pill ${cls}" title="Size ${sz}: ${qty === 0 ? 'Out of stock (0 left)' : `${qty} available`}">
-            <span>${sz}</span>
-            <small>${note}</small>
-          </div>`;
+          const cls = qty === 0 ? 'empty' : '';
+          return `<span class="size-dot ${cls}" title="${qty === 0 ? `Size ${sz} sold out` : `Size ${sz} available`}">${sz}</span>`;
         }).join('');
 
         return `
-        <article class="product-card ${isModelSoldOut ? 'is-sold-out' : ''}">
-          <div class="product-media" data-open-sku="${esc(p.sku)}">
+        <article class="product-card-min ${isModelSoldOut ? 'is-sold-out' : ''}">
+          <div class="product-media-min" data-open-sku="${esc(p.sku)}">
             <img class="primary-img" src="${esc(p.catalogImage)}" alt="${esc(p.name)}" loading="lazy" />
-            ${p.hoverImage ? `<img class="hover-img" src="${esc(p.hoverImage)}" alt="${esc(p.name)} studio look" loading="lazy" />` : ''}
-            <div class="badge-stack">
-              <span class="badge badge-sku">${esc(p.sku)}</span>
-              ${statusBadge}
-            </div>
-            ${isModelSoldOut ? `<div class="soldout-banner">Out of Stock · None Left</div>` : colorTotal === 0 ? `<div class="soldout-banner">${esc(selColor.name)} · Sold Out</div>` : ''}
+            ${p.hoverImage ? `<img class="hover-img" src="${esc(p.hoverImage)}" alt="${esc(p.name)} look" loading="lazy" />` : ''}
+            ${cornerBadge}
           </div>
-          <div class="product-body">
-            <div class="product-top-row">
-              <div>
-                <h3 class="product-title">${esc(p.name)}</h3>
-                <div class="product-tech">${esc(p.technology)}</div>
-              </div>
-              <div class="product-price">${esc(S.formatMoney(p.price, settings))}</div>
+          <div class="product-info-min">
+            <div class="product-row-min">
+              <h3 class="product-title-min" data-open-sku="${esc(p.sku)}">${esc(p.name)}</h3>
+              <span class="product-price-min">${esc(S.formatMoney(p.price, settings))}</span>
             </div>
-
-            <div class="swatch-row">${swatchesHtml}</div>
-
-            <div class="selected-color-line">
-              <span>Color: <strong>${esc(selColor.name)}</strong></span>
-              <span style="color:${colorTotal === 0 ? 'var(--stock-out-fg)' : colorTotal === 1 ? 'var(--stock-low-fg)' : 'var(--stock-in-fg)'};font-weight:700;">
-                ${colorTotal === 0 ? 'Out of stock' : `${colorTotal} pcs left`}
-              </span>
+            <div class="product-sub-min">
+              <span>${esc(selColor.name)}</span>
+              <span class="size-inline-min">${sizesHtml}</span>
             </div>
-
-            <div class="size-matrix" aria-label="Availability by size for ${esc(selColor.name)}">
-              ${sizesHtml}
-            </div>
-
-            <div class="product-actions">
-              <button type="button" class="${isModelSoldOut ? 'btn-secondary' : 'btn-primary'}" data-open-sku="${esc(p.sku)}">
-                ${isModelSoldOut ? 'View Details · Sold Out' : 'Select Size & Order'}
-              </button>
-            </div>
+            <div class="swatch-row-min">${swatchesHtml}</div>
           </div>
         </article>`;
       })
       .join('');
 
-    grid.querySelectorAll('.swatch-btn').forEach((btn) => {
+    grid.querySelectorAll('.swatch-min').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         state.selectedColorBySku[btn.dataset.sku] = btn.dataset.color;
@@ -226,8 +158,7 @@
     state.modalSku = sku;
     state.modalColorId = state.selectedColorBySku[sku] || product.colors[0].id;
     const color = product.colors.find((c) => c.id === state.modalColorId) || product.colors[0];
-    const firstAvailSize = window.BELL_SIZES.find((sz) => Number(color.sizes[sz] || 0) > 0) || 'S';
-    state.modalSize = firstAvailSize;
+    state.modalSize = window.BELL_SIZES.find((sz) => Number(color.sizes[sz] || 0) > 0) || 'S';
     renderModal();
     document.getElementById('product-modal-backdrop').classList.add('open');
   }
@@ -244,7 +175,7 @@
 
     document.getElementById('modal-img').src = product.catalogImage;
     document.getElementById('modal-img').alt = product.name;
-    document.getElementById('modal-sku').textContent = `${product.sku} · ${product.technology}`;
+    document.getElementById('modal-fabric').textContent = product.technology;
     document.getElementById('modal-title').textContent = product.name;
     document.getElementById('modal-price').textContent = S.formatMoney(product.price, settings);
     document.getElementById('modal-desc').textContent = product.description;
@@ -252,13 +183,13 @@
     const alertEl = document.getElementById('modal-stock-alert');
     if (qty === 0) {
       alertEl.className = 'modal-stock-alert out';
-      alertEl.textContent = `Out of Stock — There are NONE left in ${color.name}, Size ${state.modalSize}. Please choose another size or colorway.`;
+      alertEl.textContent = `Sold out in ${color.name}, Size ${state.modalSize}. Please choose another option.`;
     } else if (qty === 1) {
       alertEl.className = 'modal-stock-alert low';
-      alertEl.textContent = `Low Stock — Only 1 piece left in ${color.name}, Size ${state.modalSize}.`;
+      alertEl.textContent = `Only 1 piece left in ${color.name}, Size ${state.modalSize}.`;
     } else {
       alertEl.className = 'modal-stock-alert in';
-      alertEl.textContent = `In Stock — ${qty} pieces available in ${color.name}, Size ${state.modalSize}.`;
+      alertEl.textContent = `Available in ${color.name}, Size ${state.modalSize}.`;
     }
 
     const swatches = document.getElementById('modal-swatches');
@@ -266,13 +197,14 @@
       .map((c) => {
         const cTot = S.getColorTotal(c);
         return `<button type="button"
-          class="swatch-btn ${c.id === color.id ? 'active' : ''} ${cTot === 0 ? 'is-empty' : ''}"
-          style="background:${esc(c.hex)};width:30px;height:30px;"
-          title="${esc(c.name)} (${cTot === 0 ? 'Sold out' : `${cTot} left`})"
+          class="swatch-min lg ${c.id === color.id ? 'active' : ''} ${cTot === 0 ? 'is-empty' : ''}"
+          style="background:${esc(c.hex)};"
+          title="${esc(c.name)}${cTot === 0 ? ' — Sold Out' : ''}"
           data-m-color="${esc(c.id)}"></button>`;
       })
       .join('');
-    document.getElementById('modal-color-name').textContent = `${color.name} (${S.getColorTotal(color)} total left)`;
+    document.getElementById('modal-color-name').textContent =
+      S.getColorTotal(color) === 0 ? `${color.name} (Sold Out)` : color.name;
     swatches.querySelectorAll('button').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.modalColorId = btn.dataset.mColor;
@@ -289,7 +221,7 @@
         class="modal-size-btn ${state.modalSize === sz ? 'active' : ''} ${sQty === 0 ? 'empty' : ''}"
         data-m-size="${sz}">
         <span>${sz}</span>
-        <small>${sQty === 0 ? 'Sold out' : `${sQty} left`}</small>
+        <small>${sQty === 0 ? 'Sold out' : sQty === 1 ? 'Last one' : 'Available'}</small>
       </button>`;
     }).join('');
     sizes.querySelectorAll('button').forEach((btn) => {
@@ -302,7 +234,7 @@
     const addBtn = document.getElementById('modal-add-btn');
     if (qty === 0) {
       addBtn.disabled = true;
-      addBtn.textContent = 'Out of Stock — None Left';
+      addBtn.textContent = 'Sold Out';
     } else {
       addBtn.disabled = false;
       addBtn.textContent = `Add to Bag · ${S.formatMoney(product.price, settings)}`;
@@ -312,13 +244,13 @@
   function addToBag(sku, colorId, size) {
     const avail = S.getStockQty(inventory, sku, colorId, size);
     if (avail <= 0) {
-      S.showToast('This size is currently sold out (0 left).');
+      S.showToast('This size is currently sold out.');
       return;
     }
     const existing = bag.find((i) => i.sku === sku && i.colorId === colorId && i.size === size);
     if (existing) {
       if (existing.qty >= avail) {
-        S.showToast(`Only ${avail} available in stock.`);
+        S.showToast('Maximum available quantity added.');
         return;
       }
       existing.qty += 1;
@@ -329,7 +261,6 @@
     renderBag();
     closeModal();
     openBag();
-    S.showToast('Added to your BELL bag.');
   }
 
   function validateBagAgainstStock() {
@@ -351,9 +282,9 @@
     if (!container) return;
 
     if (!bag.length) {
-      container.innerHTML = `<div style="text-align:center;padding:3rem 1rem;color:var(--ink-muted);">
+      container.innerHTML = `<div style="text-align:center;padding:3.5rem 1rem;color:var(--ink-muted);">
         <p style="font-family:var(--font-serif);font-style:italic;font-size:1.5rem;margin:0 0 0.4rem;">Your bag is empty.</p>
-        <p style="font-size:0.84rem;margin:0;">Pick a studio set to get started.</p>
+        <p style="font-size:0.82rem;margin:0;">Select a studio piece to begin.</p>
       </div>`;
       document.getElementById('bag-subtotal').textContent = S.formatMoney(0, settings);
       return;
@@ -365,22 +296,21 @@
         const product = inventory.find((p) => p.sku === item.sku);
         if (!product) return '';
         const color = product.colors.find((c) => c.id === item.colorId);
-        const avail = S.getStockQty(inventory, item.sku, item.colorId, item.size);
         subtotal += product.price * item.qty;
         return `
         <div class="bag-item">
           <img src="${esc(product.catalogImage)}" alt="${esc(product.name)}" />
           <div class="bag-item-meta">
             <h4>${esc(product.name)}</h4>
-            <p>${esc(product.sku)} · ${esc(color ? color.name : item.colorId)} · Size ${esc(item.size)}</p>
-            <p style="color:var(--ink-subtle);font-size:0.72rem;">${avail} in stock · ${esc(S.formatMoney(product.price, settings))} each</p>
+            <p>${esc(color ? color.name : item.colorId)} · Size ${esc(item.size)}</p>
+            <p style="color:var(--ink-subtle);font-size:0.74rem;margin-top:2px;">${esc(S.formatMoney(product.price, settings))}</p>
             <div class="bag-qty-row">
               <div class="stepper">
                 <button type="button" data-bag-dec="${idx}" aria-label="Decrease quantity">−</button>
                 <span>${item.qty}</span>
                 <button type="button" data-bag-inc="${idx}" aria-label="Increase quantity">+</button>
               </div>
-              <button type="button" class="btn-sm danger" data-bag-rm="${idx}">Remove</button>
+              <button type="button" class="btn-text" data-bag-rm="${idx}">Remove</button>
             </div>
           </div>
         </div>`;
@@ -405,7 +335,7 @@
         const item = bag[idx];
         const avail = S.getStockQty(inventory, item.sku, item.colorId, item.size);
         if (item.qty >= avail) {
-          S.showToast(`Only ${avail} available in stock.`);
+          S.showToast('Maximum available quantity added.');
           return;
         }
         item.qty += 1;
@@ -432,7 +362,7 @@
       const c = p.colors.find((x) => x.id === item.colorId);
       const lineTotal = p.price * item.qty;
       total += lineTotal;
-      lines.push(`• ${p.sku} ${p.name} | ${c ? c.name : item.colorId} | Size ${item.size} × ${item.qty} (${S.formatMoney(lineTotal, settings)})`);
+      lines.push(`• ${p.name} (${p.sku}) | ${c ? c.name : item.colorId} | Size ${item.size} × ${item.qty} (${S.formatMoney(lineTotal, settings)})`);
     });
     lines.push(`Total: ${S.formatMoney(total, settings)}`);
     return lines.join('\n');
@@ -453,7 +383,6 @@
       (item) => `
       <div class="lookbook-item ${item.wide ? 'wide' : ''}" data-lb-src="${esc(item.src)}" data-lb-cap="${esc(item.caption)}">
         <img src="${esc(item.src)}" alt="${esc(item.caption)}" loading="lazy" />
-        <div class="lookbook-overlay">${esc(item.caption)}</div>
       </div>`
     ).join('');
 
@@ -469,10 +398,6 @@
   }
 
   function wireEvents() {
-    document.getElementById('search-input')?.addEventListener('input', (e) => {
-      state.search = e.target.value;
-      renderProducts();
-    });
     document.getElementById('size-filter')?.addEventListener('change', (e) => {
       state.sizeFilter = e.target.value;
       renderProducts();
@@ -503,7 +428,7 @@
       }
       const msg = buildOrderMessage();
       if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(msg).then(() => S.showToast('Order summary copied! Paste into WhatsApp or DM.'));
+        navigator.clipboard.writeText(msg).then(() => S.showToast('Order summary copied.'));
       } else {
         window.prompt('Copy your order summary:', msg);
       }
@@ -534,24 +459,19 @@
       }
     });
 
-    // Live cross-tab sync when Chief updates inventory in admin.html
     window.addEventListener('storage', (e) => {
       if (e.key === S.KEYS.inventory || e.key === S.KEYS.settings) {
         inventory = S.getInventory();
         settings = S.getSettings();
-        renderMetrics();
         renderProducts();
         renderBag();
         if (document.getElementById('product-modal-backdrop').classList.contains('open')) {
           renderModal();
         }
-        S.showToast('Live stock updated by Chief.');
       }
     });
   }
 
-  // Initialize
-  renderMetrics();
   renderCategories();
   renderProducts();
   renderBag();
