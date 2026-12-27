@@ -234,10 +234,31 @@
     });
   }
 
+  function checkInviteBackend() {
+    const badge = document.getElementById('invite-mode-badge');
+    if (!badge) return;
+    fetch('/api/invite', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.persistent) {
+          badge.className = 'badge badge-in';
+          badge.textContent = 'Persistance globale active (Redis)';
+        } else {
+          badge.className = 'badge badge-low';
+          badge.textContent = 'Mode mémoire (connecter Upstash Redis pour 100% permanent)';
+        }
+      })
+      .catch(() => {
+        badge.className = 'badge badge-out';
+        badge.textContent = 'API indisponible en local';
+      });
+  }
+
   function renderAll() {
     renderKpis();
     renderSettings();
     renderModels();
+    checkInviteBackend();
   }
 
   function wireStatic() {
@@ -316,6 +337,47 @@
       };
       reader.readAsText(file);
       e.target.value = '';
+    });
+
+    document.getElementById('generate-invite-btn')?.addEventListener('click', async () => {
+      const label = (document.getElementById('invite-label-input')?.value || '').trim();
+      const btn = document.getElementById('generate-invite-btn');
+      btn.disabled = true;
+      btn.textContent = 'Génération…';
+      try {
+        const res = await fetch('/api/invite', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-admin-pin': String(settings.adminPin || '2026')
+          },
+          body: JSON.stringify({ label })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Erreur lors de la génération');
+        document.getElementById('invite-url-output').value = data.url;
+        const msg = label
+          ? `Bonjour ${label} ✨ Voici votre lien privé BELL (valable pour 1 seule visite) :\n${data.url}`
+          : `Bonjour ✨ Voici votre lien privé BELL (valable pour 1 seule visite) :\n${data.url}`;
+        document.getElementById('wa-invite-btn').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        document.getElementById('invite-result-box').style.display = 'block';
+        S.showToast('Lien unique prêt à partager !');
+      } catch (err) {
+        S.showToast(err.message || 'Impossible de générer le lien.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Générer un lien unique';
+      }
+    });
+
+    document.getElementById('copy-invite-btn')?.addEventListener('click', () => {
+      const val = document.getElementById('invite-url-output')?.value || '';
+      if (!val) return;
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(val).then(() => S.showToast('Lien unique copié !'));
+      } else {
+        window.prompt('Copiez ce lien unique :', val);
+      }
     });
 
     document.getElementById('reset-pdf-btn').addEventListener('click', () => {

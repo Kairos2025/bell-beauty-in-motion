@@ -82,6 +82,29 @@
       <a href="INVENTORY.md" style="text-decoration:underline;font-weight:700;">Voir le détail →</a>
     </div>
 
+    <!-- Générateur de Lien à Vue Unique -->
+    <section class="admin-model-card" style="padding:1.25rem;" aria-label="Liens à vue unique">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.85rem;">
+        <div>
+          <div class="section-kicker" style="margin-bottom:0.2rem;">Partage Privé</div>
+          <h2 style="margin:0;font-family:var(--font-serif);font-style:italic;font-size:1.7rem;">Lien à vue unique (1 seule fois)</h2>
+        </div>
+        <span id="invite-mode-badge" class="badge badge-low">Vérification…</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
+        <input type="text" id="invite-label-input" class="input-field" placeholder="Nom de la cliente (optionnel)" style="flex:1;min-width:210px;" />
+        <button type="button" class="btn-primary" id="generate-invite-btn" style="height:38px;">Générer un lien unique</button>
+      </div>
+      <div id="invite-result-box" style="display:none;margin-top:0.9rem;padding:0.9rem;background:var(--bell-cream);border:1px solid var(--border);">
+        <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.35rem;">Lien généré (expire après la 1ère ouverture)</div>
+        <input type="text" id="invite-url-output" class="input-field" readonly style="width:100%;font-family:var(--font-mono);font-size:0.76rem;background:#fff;margin-bottom:0.65rem;" />
+        <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
+          <button type="button" class="btn-sm" id="copy-invite-btn">Copier le lien</button>
+          <a id="wa-invite-btn" href="#" target="_blank" rel="noopener" class="btn-sm" style="background:var(--bell-espresso);color:var(--bell-cream);border-color:var(--bell-espresso);">Envoyer sur WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Paramètres -->
     <section class="settings-panel" aria-label="Paramètres boutique">
       <label>
