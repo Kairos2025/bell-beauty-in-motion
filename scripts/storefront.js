@@ -165,7 +165,6 @@
           <div class="product-info-min">
             <div class="product-row-min">
               <h3 class="product-title-min" data-open-sku="${esc(p.sku)}">${esc(p.name)}</h3>
-              <span class="product-price-min">${esc(S.formatMoney(p.price, settings))}</span>
             </div>
             <div class="product-sub-min">
               <span>${esc(selColor.name)}</span>
@@ -217,7 +216,6 @@
     document.getElementById('modal-img').alt = product.name;
     document.getElementById('modal-fabric').textContent = product.technology;
     document.getElementById('modal-title').textContent = product.name;
-    document.getElementById('modal-price').textContent = S.formatMoney(product.price, settings);
     document.getElementById('modal-desc').textContent = product.description;
 
     const alertEl = document.getElementById('modal-stock-alert');
@@ -277,7 +275,7 @@
       addBtn.textContent = 'Épuisé';
     } else {
       addBtn.disabled = false;
-      addBtn.textContent = `Ajouter au panier · ${S.formatMoney(product.price, settings)}`;
+      addBtn.textContent = 'Ajouter au panier';
     }
   }
 
@@ -333,24 +331,20 @@
         <p style="font-family:var(--font-serif);font-style:italic;font-size:1.55rem;margin:0 0 0.4rem;">Votre panier est vide.</p>
         <p style="font-size:0.84rem;margin:0;">Choisissez une pièce studio pour programmer la livraison.</p>
       </div>`;
-      document.getElementById('bag-subtotal').textContent = S.formatMoney(0, settings);
       return;
     }
 
-    let subtotal = 0;
     container.innerHTML = bag
       .map((item, idx) => {
         const product = inventory.find((p) => p.sku === item.sku);
         if (!product) return '';
         const color = product.colors.find((c) => c.id === item.colorId);
-        subtotal += product.price * item.qty;
         return `
         <div class="bag-item">
           <img src="${esc(product.catalogImage)}" alt="${esc(product.name)}" />
           <div class="bag-item-meta">
             <h4>${esc(product.name)}</h4>
             <p>${esc(color ? color.name : item.colorId)} · Taille ${esc(item.size)}</p>
-            <p style="color:var(--ink-subtle);font-size:0.74rem;margin-top:2px;">${esc(S.formatMoney(product.price, settings))}</p>
             <div class="bag-qty-row">
               <div class="stepper">
                 <button type="button" data-bag-dec="${idx}" aria-label="Diminuer la quantité">−</button>
@@ -363,8 +357,6 @@
         </div>`;
       })
       .join('');
-
-    document.getElementById('bag-subtotal').textContent = S.formatMoney(subtotal, settings);
 
     container.querySelectorAll('[data-bag-dec]').forEach((b) => {
       b.addEventListener('click', () => {
@@ -416,7 +408,6 @@
   }
 
   function buildOrderMessage(ref, d) {
-    let total = 0;
     const lines = [
       `✨ NOUVELLE COMMANDE BELL — ${ref}`,
       'BELL — Beauty in Motion',
@@ -426,13 +417,10 @@
       const p = inventory.find((x) => x.sku === item.sku);
       if (!p) return;
       const c = p.colors.find((x) => x.id === item.colorId);
-      const lineTotal = p.price * item.qty;
-      total += lineTotal;
       lines.push(`• ${p.name} (${p.sku})`);
-      lines.push(`  ${c ? c.name : item.colorId} | Taille ${item.size} × ${item.qty} — ${S.formatMoney(lineTotal, settings)}`);
+      lines.push(`  ${c ? c.name : item.colorId} | Taille ${item.size} × ${item.qty}`);
     });
     lines.push('────────────────────');
-    lines.push(`Sous-total : ${S.formatMoney(total, settings)}`);
     if (d && (d.name || d.address)) {
       lines.push('');
       lines.push('📍 DÉTAILS DE LIVRAISON');
