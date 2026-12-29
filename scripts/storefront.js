@@ -85,6 +85,8 @@
     syncDefaults();
 
     const filtered = inventory.filter(matchesFilters);
+    const pill = document.getElementById('boutique-count-pill');
+    if (pill) pill.textContent = `${filtered.length} ${filtered.length > 1 ? 'modèles' : 'modèle'}`;
     if (!filtered.length) {
       grid.innerHTML = `
         <div class="empty-state">
@@ -116,7 +118,7 @@
           ? `<span class="fb-tag out">Épuisé</span>`
           : isColorSoldOut
             ? `<span class="fb-tag out">Épuisé</span>`
-            : `<span class="fb-tag">Studio</span>`;
+            : `<span class="fb-tag">BELL</span>`;
 
         const swatchesHtml = p.colors
           .map((c) => {

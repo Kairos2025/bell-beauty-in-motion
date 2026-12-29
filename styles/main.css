@@ -1276,3 +1276,180 @@ body.admin-body { background: var(--bg-admin); }
 @media (min-width: 641px) {
   .floating-bag-bar { display: none; }
 }
+
+/* ==========================================================================
+   BELL-Branded Boutique Redesign (Espresso · Cocoa · Sand · Cream)
+   ========================================================================== */
+.bell-boutique {
+  background: #f8f5f0;
+  border-top: 1px solid #e7dfd4;
+  border-bottom: 1px solid #e7dfd4;
+  padding: clamp(3.6rem, 6.5vw, 5.5rem) 0;
+}
+
+.bell-boutique-head {
+  align-items: flex-end;
+  margin-bottom: 2rem;
+}
+
+.bell-kicker {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8a5a3c;
+  margin-bottom: 0.35rem;
+}
+
+.bell-boutique-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.5rem, 5vw, 3.6rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  color: #4a2412;
+}
+
+.bell-count-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4a2412;
+  border: 1px solid #d9c3a5;
+  background: #f3ece2;
+  padding: 0.42rem 0.85rem;
+}
+
+.bell-boutique .fb-filter-bar {
+  border-bottom-color: #dfd5c8;
+  margin-bottom: 2.2rem;
+}
+
+.bell-boutique .fb-tab {
+  color: #7d6251;
+}
+
+.bell-boutique .fb-tab:hover,
+.bell-boutique .fb-tab.active {
+  color: #4a2412;
+  border-bottom-color: #4a2412;
+}
+
+.bell-boutique .fb-select {
+  color: #4a2412;
+  border-bottom-color: #ccbca8;
+}
+
+.bell-boutique .fb-grid {
+  gap: 2.4rem 1.35rem;
+}
+
+.bell-boutique .fb-card {
+  background: #ffffff;
+  border: 1px solid #e7dfd4;
+  transition: transform 0.26s var(--ease), box-shadow 0.26s var(--ease), border-color 0.26s var(--ease);
+}
+
+.bell-boutique .fb-card:hover {
+  transform: translateY(-3px);
+  border-color: #d9c3a5;
+  box-shadow: 0 14px 34px rgba(74, 36, 18, 0.08);
+}
+
+.bell-boutique .fb-card-media {
+  background: #efe8de;
+}
+
+.bell-boutique .fb-tag {
+  background: #f3ece2;
+  color: #4a2412;
+  border: 1px solid #d9c3a5;
+  letter-spacing: 0.16em;
+}
+
+.bell-boutique .fb-tag.out {
+  background: #4a2412;
+  color: #f3ece2;
+  border-color: #4a2412;
+}
+
+.bell-boutique .fb-card-body {
+  padding: 1rem 1rem 1.05rem;
+  gap: 0.5rem;
+}
+
+.bell-boutique .fb-card-title {
+  color: #4a2412;
+  font-size: 0.75rem;
+  letter-spacing: 0.09em;
+}
+
+.bell-boutique .fb-card-price {
+  color: #8a5a3c;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.bell-boutique .fb-card-shade {
+  color: #7d6251;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+.bell-boutique .fb-swatch.active {
+  outline-color: #4a2412;
+}
+
+.bell-boutique .fb-size-btn {
+  border-color: #dfd5c8;
+  color: #4a2412;
+  background: #fdfbf8;
+}
+
+.bell-boutique .fb-size-btn:hover:not(.empty) {
+  border-color: #4a2412;
+}
+
+.bell-boutique .fb-size-btn.active {
+  background: #4a2412;
+  border-color: #4a2412;
+  color: #f3ece2;
+}
+
+.bell-boutique .fb-size-btn.empty {
+  background: #f3ece2;
+  border-color: #e2d8cb;
+  color: #b5a393;
+}
+
+.bell-boutique .fb-card-cta .btn-fb {
+  background: #4a2412;
+  border-color: #4a2412;
+  color: #f3ece2;
+}
+
+.bell-boutique .fb-card-cta .btn-fb:hover:not(:disabled) {
+  background: #8a5a3c;
+  border-color: #8a5a3c;
+}
+
+.bell-boutique .fb-card-cta .btn-fb:disabled {
+  background: #efe8de;
+  border-color: #dfd5c8;
+  color: #9e8a7a;
+}
+
+@media (max-width: 640px) {
+  .bell-boutique .fb-card-body {
+    padding: 0.78rem 0.72rem 0.85rem;
+    gap: 0.4rem;
+  }
+  .bell-boutique .fb-grid {
+    gap: 1.1rem 0.65rem;
+  }
+}
