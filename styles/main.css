@@ -2562,3 +2562,191 @@ body.admin-body { background: var(--bg-admin); }
     padding: 0.62rem;
   }
 }
+
+/* ==========================================================================
+   Full-Site BELL Brand Unification (Header · Hero · Concierge · Footer)
+   ========================================================================== */
+.fb-header {
+  background: rgba(250, 248, 244, 0.94);
+  border-bottom: 1px solid #e5ddd2;
+}
+
+.fb-nav-link {
+  color: #4a2412;
+}
+
+.fb-nav-link::after {
+  background: #4a2412;
+}
+
+.fb-icon-btn {
+  color: #4a2412;
+}
+
+.fb-bag-badge {
+  background: #4a2412;
+  color: #f3ece2;
+}
+
+.mobile-menu-btn span {
+  background: #4a2412;
+}
+
+.fb-hero-scrim {
+  background: linear-gradient(90deg, rgba(42, 20, 10, 0.62) 0%, rgba(42, 20, 10, 0.22) 48%, rgba(42, 20, 10, 0.04) 100%);
+}
+
+.fb-hero-kicker {
+  color: #f3ece2;
+  letter-spacing: 0.26em;
+}
+
+.fb-hero-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+  font-size: clamp(3rem, 6.2vw, 5.1rem);
+  letter-spacing: -0.02em;
+  line-height: 0.96;
+}
+
+.fb-hero-sub {
+  color: rgba(243, 236, 226, 0.94);
+}
+
+.btn-fb.white {
+  background: #f3ece2;
+  border-color: #f3ece2;
+  color: #4a2412;
+}
+
+.btn-fb.white:hover {
+  background: #d9c3a5;
+  border-color: #d9c3a5;
+  color: #1b110b;
+}
+
+.btn-fb.outline-white {
+  border-color: rgba(243, 236, 226, 0.78);
+  color: #f3ece2;
+}
+
+.btn-fb.outline-white:hover {
+  background: #f3ece2;
+  color: #4a2412;
+}
+
+.fb-split {
+  background: #faf8f4;
+  border-top-color: #e5ddd2;
+  border-bottom-color: #e5ddd2;
+}
+
+.fb-split-copy {
+  background: #faf8f4;
+}
+
+.fb-split-kicker {
+  color: #8a5a3c;
+}
+
+.fb-split-copy h2 {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+  font-size: clamp(2.2rem, 4vw, 3.25rem);
+  color: #4a2412;
+  line-height: 0.98;
+}
+
+.fb-split-copy p {
+  color: #5e4435;
+}
+
+.fb-split-copy .btn-fb {
+  background: #4a2412;
+  border-color: #4a2412;
+  color: #f3ece2;
+}
+
+.fb-split-copy .btn-fb:hover {
+  background: #8a5a3c;
+  border-color: #8a5a3c;
+}
+
+.fb-split-copy .btn-fb.outline {
+  background: transparent;
+  color: #4a2412;
+  border-color: #4a2412;
+}
+
+.fb-split-copy .btn-fb.outline:hover {
+  background: #4a2412;
+  color: #f3ece2;
+}
+
+.fb-footer {
+  background: #120c08;
+  color: #f3ece2;
+}
+
+.fb-footer h4 {
+  color: #d9c3a5;
+}
+
+.fb-footer-desc {
+  color: rgba(243, 236, 226, 0.72);
+}
+
+.fb-footer-bottom {
+  border-top-color: rgba(217, 195, 165, 0.14);
+  color: rgba(243, 236, 226, 0.56);
+}
+
+.fb-footer-bottom strong {
+  color: #d9c3a5;
+}
+
+.floating-bag-bar {
+  background: #4a2412;
+  color: #f3ece2;
+}
+
+.toast {
+  background: #4a2412;
+  color: #f3ece2;
+}
+
+.modal-body h2,
+.confirm-card h2 {
+  color: #4a2412;
+}
+
+.modal-size-btn.active {
+  background: #4a2412;
+  border-color: #4a2412;
+  color: #f3ece2;
+}
+
+.modal-body .btn-fb,
+.drawer-foot .btn-fb,
+.confirm-card .btn-fb {
+  background: #4a2412;
+  border-color: #4a2412;
+  color: #f3ece2;
+}
+
+.modal-body .btn-fb:hover:not(:disabled),
+.drawer-foot .btn-fb:hover:not(:disabled),
+.confirm-card .btn-fb:hover:not(:disabled) {
+  background: #8a5a3c;
+  border-color: #8a5a3c;
+}
+
+@media (max-width: 860px) {
+  .fb-hero-scrim {
+    background: linear-gradient(to top, rgba(42, 20, 10, 0.78) 0%, rgba(42, 20, 10, 0.24) 55%, rgba(42, 20, 10, 0) 100%);
+  }
+}
