@@ -114,17 +114,15 @@
         const isModelSoldOut = total === 0;
         const isColorSoldOut = !isModelSoldOut && S.getColorTotal(selColor) === 0;
 
-        const tagHtml = isModelSoldOut
-          ? `<span class="fb-tag out">Épuisé</span>`
-          : isColorSoldOut
-            ? `<span class="fb-tag out">Épuisé</span>`
-            : `<span class="fb-tag">BELL</span>`;
+        const tagHtml = isModelSoldOut || isColorSoldOut
+          ? `<span class="btq-sold-tag">Épuisé</span>`
+          : '';
 
         const swatchesHtml = p.colors
           .map((c) => {
             const cTot = S.getColorTotal(c);
             return `<button type="button"
-              class="fb-swatch ${c.id === selColor.id ? 'active' : ''} ${cTot === 0 ? 'is-empty' : ''}"
+              class="btq-swatch ${c.id === selColor.id ? 'active' : ''} ${cTot === 0 ? 'is-empty' : ''}"
               style="background:${esc(c.hex)};"
               title="${esc(c.name)}${cTot === 0 ? ' — Épuisé' : ''}"
               aria-label="Choisir la couleur ${esc(c.name)}"
@@ -137,7 +135,7 @@
           const qty = Math.max(0, Number(selColor.sizes[sz] || 0));
           const isEmpty = qty === 0;
           return `<button type="button"
-            class="fb-size-btn ${selSize === sz && !isEmpty ? 'active' : ''} ${isEmpty ? 'empty' : ''}"
+            class="btq-size ${selSize === sz && !isEmpty ? 'active' : ''} ${isEmpty ? 'empty' : ''}"
             data-pick-sku="${esc(p.sku)}"
             data-pick-size="${sz}"
             ${isEmpty ? 'disabled' : ''}
@@ -145,26 +143,28 @@
         }).join('');
 
         return `
-        <article class="fb-card ${isModelSoldOut ? 'is-sold-out' : ''}">
-          <div class="fb-card-media" data-open-sku="${esc(p.sku)}">
+        <article class="btq-card ${isModelSoldOut ? 'is-sold-out' : ''}">
+          <div class="btq-media" data-open-sku="${esc(p.sku)}">
             <img class="primary-img" src="${esc(p.catalogImage)}" alt="${esc(p.name)}" loading="lazy" />
-            ${p.hoverImage ? `<img class="hover-img" src="${esc(p.hoverImage)}" alt="${esc(p.name)}" loading="lazy" />` : ''}
+            ${p.hoverImage ? `<img class="hover-img" src="${esc(p.hoverImage)}" alt="" aria-hidden="true" loading="lazy" />` : ''}
             ${tagHtml}
           </div>
-          <div class="fb-card-body">
-            <div class="fb-card-top">
-              <h3 class="fb-card-title" data-open-sku="${esc(p.sku)}">${esc(p.name)}</h3>
-              <span class="fb-card-price">${esc(S.formatMoney(p.price, settings))}</span>
+          <div class="btq-body">
+            <div class="btq-row-title">
+              <h3 class="btq-name" data-open-sku="${esc(p.sku)}">${esc(p.name)}</h3>
+              <span class="btq-price">${esc(S.formatMoney(p.price, settings))}</span>
             </div>
-            <div class="fb-card-shade">${esc(selColor.name)}${selQty === 1 ? ' · Dernière pièce' : ''}</div>
-            <div class="fb-swatches">${swatchesHtml}</div>
-            <div class="fb-sizes">${sizesHtml}</div>
-            <div class="fb-card-cta">
+            <div class="btq-row-shade">
+              <div class="btq-swatches">${swatchesHtml}</div>
+              <span class="btq-shade-name">${esc(selColor.name)}</span>
+            </div>
+            <div class="btq-row-size">
+              <div class="btq-sizes">${sizesHtml}</div>
               <button type="button"
-                class="btn-fb outline full"
+                class="btq-add"
                 data-quick-add="${esc(p.sku)}"
                 ${selQty === 0 ? 'disabled' : ''}>
-                ${selQty === 0 ? 'Épuisé' : 'Ajouter au panier'}
+                ${selQty === 0 ? 'Épuisé' : 'Ajouter'}
               </button>
             </div>
           </div>
@@ -172,7 +172,7 @@
       })
       .join('');
 
-    grid.querySelectorAll('.fb-swatch').forEach((btn) => {
+    grid.querySelectorAll('.btq-swatch').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         state.selectedColorBySku[btn.dataset.sku] = btn.dataset.color;

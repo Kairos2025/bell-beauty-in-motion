@@ -90,36 +90,35 @@
       </div>
     </section>
 
-    <!-- BELL-Branded Minimalist Boutique -->
-    <section class="fb-section bell-boutique" id="collection">
+    <!-- BELL Gallery Boutique (Clean 3-Column Luxury Grid) -->
+    <section class="btq-section" id="collection">
       <div class="container">
-        <div class="fb-section-head bell-boutique-head">
-          <div>
-            <div class="bell-kicker">BELL · Édition Studio</div>
-            <h2 class="bell-boutique-title">La Boutique.</h2>
-            <p class="fb-section-sub">Sélectionnez votre teinte et votre taille. Les tailles barrées sont épuisées.</p>
-          </div>
-          <div class="bell-count-pill" id="boutique-count-pill">7 modèles</div>
-        </div>
+        <header class="btq-header">
+          <div class="bell-kicker">BELL · Édition Studio</div>
+          <h2 class="btq-title">La Boutique.</h2>
+          <p class="btq-sub">Coupes sculptantes en petite série. Les tailles barrées sont épuisées.</p>
 
-        <div class="fb-filter-bar">
-          <div class="fb-tabs" id="category-chips"></div>
-          <div class="fb-select-row">
-            <select id="size-filter" class="fb-select" aria-label="Filtrer par taille">
-              <option value="All">Toutes tailles</option>
-              <option value="S">Taille S</option>
-              <option value="M">Taille M</option>
-              <option value="L">Taille L</option>
-              <option value="XL">Taille XL</option>
-            </select>
-            <select id="availability-filter" class="fb-select" aria-label="Filtrer par disponibilité">
-              <option value="All">Tout voir</option>
-              <option value="In Stock">Disponibles</option>
-            </select>
-          </div>
-        </div>
+          <nav class="btq-tabs" id="category-chips" aria-label="Catégories"></nav>
 
-        <div class="fb-grid" id="product-grid"></div>
+          <div class="btq-meta-bar">
+            <span class="btq-count" id="boutique-count-pill">7 modèles</span>
+            <div class="btq-selects">
+              <select id="size-filter" class="fb-select" aria-label="Filtrer par taille">
+                <option value="All">Toutes tailles</option>
+                <option value="S">Taille S</option>
+                <option value="M">Taille M</option>
+                <option value="L">Taille L</option>
+                <option value="XL">Taille XL</option>
+              </select>
+              <select id="availability-filter" class="fb-select" aria-label="Filtrer par disponibilité">
+                <option value="All">Tout voir</option>
+                <option value="In Stock">Disponibles</option>
+              </select>
+            </div>
+          </div>
+        </header>
+
+        <div class="btq-grid" id="product-grid"></div>
       </div>
     </section>
 
