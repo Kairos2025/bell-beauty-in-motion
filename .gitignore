@@ -9,4 +9,7 @@ node_modules/
 bell pictures/
 bell piictures .pdf
 
+# Private client billing & invoices
+invoices/
+
 .vercel

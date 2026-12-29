@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>BELL — Beauty in Motion</title>
-  <meta name="description" content="Tenues de sport féminines, élégantes et sculptantes signées BELL — Beauty in Motion. Disponibilité en temps réel par taille." />
+  <meta name="description" content="Tenues de sport minimalistes, élégantes et sculptantes signées BELL — Beauty in Motion." />
   <meta property="og:title" content="BELL — Beauty in Motion" />
   <meta property="og:description" content="Des tenues de sport qui bougent avec vous et subliment votre silhouette." />
   <meta property="og:image" content="assets/brand/03_website/share_image_1200x630.png" />
-  <meta name="theme-color" content="#4A2412" />
+  <meta name="theme-color" content="#111111" />
   <link rel="icon" type="image/svg+xml" href="assets/brand/03_website/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/03_website/favicon-32.png" />
   <link rel="shortcut icon" href="assets/brand/03_website/favicon.ico" />
@@ -17,236 +17,200 @@
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container nav-inner">
-      <div class="nav-left-group">
+  <!-- Slim Black Announcement Bar -->
+  <div class="fb-announce">
+    Livraison personnalisée à Lubumbashi, RDC · WhatsApp +243 971 854 123 ·
+    <a href="https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr" target="_blank" rel="noopener">@bell_drc</a>
+  </div>
+
+  <!-- Centered Minimalist Header -->
+  <header class="fb-header">
+    <div class="container fb-nav">
+      <div class="fb-nav-left">
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Ouvrir le menu">
           <span></span><span></span>
         </button>
-        <a href="index.html" class="brand-mark" aria-label="BELL Beauty in Motion">
-          <img src="assets/brand/03_website/header_logo_espresso.svg" alt="BELL — Beauty in Motion" class="brand-logo-img" />
-        </a>
+        <a href="#collection" class="fb-nav-link">Boutique</a>
+        <a href="#editorial" class="fb-nav-link">Collection</a>
+        <a href="#lookbook" class="fb-nav-link">Lookbook</a>
       </div>
 
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="#collection">Boutique</a>
-        <a href="#drop">Le Drop</a>
-        <a href="#lookbook">Lookbook</a>
-        <a href="https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr" target="_blank" rel="noopener">Instagram</a>
-      </nav>
+      <a href="index.html" class="fb-brand" aria-label="BELL Beauty in Motion">
+        <img src="assets/brand/03_website/header_logo_espresso.svg" alt="BELL — Beauty in Motion" class="fb-logo" />
+      </a>
 
-      <div class="nav-actions">
-        <button type="button" class="btn-bag-minimal" id="open-bag-btn" aria-label="Ouvrir le panier">
-          Panier <span class="bag-count">0</span>
+      <div class="fb-nav-right">
+        <button type="button" class="fb-icon-btn" id="open-bag-btn" aria-label="Ouvrir le panier">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="fb-bag-badge bag-count">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Menu Mobile Latéral -->
+  <!-- Mobile Slide-Out Menu -->
   <div class="mobile-nav-backdrop" id="mobile-nav-backdrop">
     <aside class="mobile-nav-drawer" aria-label="Menu mobile">
-      <div class="mobile-nav-head">
-        <img src="assets/brand/03_website/header_logo_espresso.svg" alt="BELL" style="height:30px;width:auto;" />
-        <button type="button" class="btn-text" id="mobile-nav-close">Fermer</button>
+      <div>
+        <div class="mobile-nav-head">
+          <img src="assets/brand/03_website/header_logo_espresso.svg" alt="BELL" style="height:26px;width:auto;" />
+          <button type="button" class="btn-text" id="mobile-nav-close">Fermer</button>
+        </div>
+        <nav class="mobile-nav-links">
+          <a href="#collection" class="m-nav-link">Boutique</a>
+          <a href="#editorial" class="m-nav-link">Collection</a>
+          <a href="#lookbook" class="m-nav-link">Lookbook</a>
+          <a href="https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr" target="_blank" rel="noopener">Instagram</a>
+        </nav>
       </div>
-      <nav class="mobile-nav-links">
-        <a href="#collection" class="m-nav-link">Boutique</a>
-        <a href="#drop" class="m-nav-link">Le Drop Studio</a>
-        <a href="#campaign" class="m-nav-link">Notre Standard</a>
-        <a href="#lookbook" class="m-nav-link">Lookbook</a>
-      </nav>
       <div class="mobile-nav-foot">
-        <a href="https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr" target="_blank" rel="noopener" class="social-pill">
-          Instagram · @bell_drc
-        </a>
-        <a href="https://wa.me/243971854123" target="_blank" rel="noopener" class="social-pill dark">
-          WhatsApp · +243 971 854 123
-        </a>
+        <a href="https://wa.me/243971854123" target="_blank" rel="noopener" class="btn-fb full">WhatsApp · +243 971 854 123</a>
+        <a href="https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr" target="_blank" rel="noopener" class="btn-fb outline full">@bell_drc</a>
       </div>
     </aside>
   </div>
 
   <main>
-    <!-- TEMPLATE 1 : Hero Éditorial Minimaliste -->
-    <section class="hero-editorial">
-      <div class="hero-editorial-grid">
-        <div class="hero-copy reveal visible">
-          <div class="hero-eyebrow"><span class="live-dot"></span> Beauty in Motion</div>
-          <h1 class="hero-title">Les softgirls<br />transpirent aussi.</h1>
-          <div class="hero-paragraphs">
-            <p>
-              Des tenues de sport qui bougent avec vous et subliment chaque silhouette. Coupes flatteuses, matières respirantes, du studio jusqu’au café d’après-séance.
-            </p>
-            <p>
-              Séries limitées. Disponibilité réelle par taille. Livraison programmée selon votre journée.
-            </p>
-          </div>
-          <div class="hero-cta-row">
-            <a href="#collection" class="cta-underline">découvrir</a>
-            <a href="https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr" target="_blank" rel="noopener" class="hero-ig-link">
-              @bell_drc ↗
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-media">
-          <img class="hero-kenburns" src="assets/campaign/black-zip-ball-wide.jpg" alt="BELL Beauty in Motion tenue de sport studio" />
+    <!-- Full-Bleed Hero Banner -->
+    <section class="fb-hero">
+      <img class="fb-hero-img" src="assets/campaign/group-earth-tones.jpg" alt="BELL Beauty in Motion collection" />
+      <div class="fb-hero-scrim"></div>
+      <div class="fb-hero-content">
+        <div class="fb-hero-kicker">Nouvelle Collection · Studio</div>
+        <h1 class="fb-hero-title">Beauty in Motion.</h1>
+        <p class="fb-hero-sub">
+          Des coupes minimalistes, sculptantes et respirantes. Disponibilité réelle par taille et livraison programmée à Lubumbashi.
+        </p>
+        <div class="fb-hero-actions">
+          <a href="#collection" class="btn-fb white">Voir la Boutique</a>
+          <a href="#lookbook" class="btn-fb outline-white">Lookbook</a>
         </div>
       </div>
     </section>
 
-    <!-- Bandeau Défilant Espresso -->
-    <div class="marquee-wrap" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Beauty in Motion</span><i>✦</i>
-        <span>Bougez avec Élégance</span><i>✦</i>
-        <span>La Force Vous Va Si Bien</span><i>✦</i>
-        <span>Séries Limitées Studio</span><i>✦</i>
-        <span>Livraison Personnalisée · +243 971 854 123</span><i>✦</i>
-        <span>@bell_drc</span><i>✦</i>
-        <span>Beauty in Motion</span><i>✦</i>
-        <span>Bougez avec Élégance</span><i>✦</i>
-        <span>La Force Vous Va Si Bien</span><i>✦</i>
-        <span>Séries Limitées Studio</span><i>✦</i>
-        <span>Livraison Personnalisée · +243 971 854 123</span><i>✦</i>
-        <span>@bell_drc</span><i>✦</i>
-      </div>
-    </div>
-
-    <!-- TEMPLATE 2 : Bannière Courbée -->
-    <section class="banner-arched reveal" id="drop">
+    <!-- Minimalist Product Grid (Fenty Beauty Card Style) -->
+    <section class="fb-section" id="collection">
       <div class="container">
-        <div class="arched-svg-wrap" aria-hidden="true">
-          <svg viewBox="0 0 800 175" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <path id="bellArchPath" d="M 55 162 Q 400 -10 745 162" />
-            </defs>
-            <text fill="#4A2412" font-family="Montserrat, sans-serif" font-size="28" font-weight="600" letter-spacing="8">
-              <textPath href="#bellArchPath" startOffset="50%" text-anchor="middle">
-                LE <tspan fill="#8A5A3C" font-weight="800">DROP ULTIME</tspan> DU STUDIO
-              </textPath>
-            </text>
-          </svg>
-        </div>
-
-        <div class="arched-stage">
-          <img class="arched-stage-photo" src="assets/campaign/cream-seam-mat.jpg" alt="BELL Beauty in Motion combinaison crème studio" />
-          <div class="arched-caption">
-            <div class="mini">Bougez en Beauté Avec</div>
-            <img src="assets/brand/01_logo/bell_primary_espresso.svg" alt="BELL Beauty in Motion" class="arched-logo-img" />
-          </div>
-        </div>
-
-        <div class="arched-cta-row">
-          <a href="#collection" class="btn-primary">Voir le Drop</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Grille Boutique Minimaliste -->
-    <section class="section-block" id="collection">
-      <div class="container">
-        <div class="section-header-min reveal">
+        <div class="fb-section-head">
           <div>
-            <div class="section-kicker">La Collection</div>
-            <h2 class="section-title">Édition Studio.</h2>
+            <h2 class="fb-section-title">Boutique</h2>
+            <p class="fb-section-sub">Sélectionnez une couleur et une taille. Les tailles barrées sont épuisées.</p>
           </div>
-          <p class="section-desc">
-            Touchez une couleur pour voir les tailles disponibles. Les tailles barrées sont épuisées. Programmez votre lieu et heure de livraison au panier.
-          </p>
         </div>
 
-        <div class="filter-bar-min reveal">
-          <div class="chip-group-scroll" id="category-chips"></div>
-          <div class="filter-controls-min">
-            <select id="size-filter" class="select-min" aria-label="Filtrer par taille">
+        <div class="fb-filter-bar">
+          <div class="fb-tabs" id="category-chips"></div>
+          <div class="fb-select-row">
+            <select id="size-filter" class="fb-select" aria-label="Filtrer par taille">
               <option value="All">Toutes tailles</option>
               <option value="S">Taille S</option>
               <option value="M">Taille M</option>
               <option value="L">Taille L</option>
               <option value="XL">Taille XL</option>
             </select>
-            <select id="availability-filter" class="select-min" aria-label="Filtrer par disponibilité">
-              <option value="All">Tous les articles</option>
+            <select id="availability-filter" class="fb-select" aria-label="Filtrer par disponibilité">
+              <option value="All">Tout voir</option>
               <option value="In Stock">Disponibles</option>
             </select>
           </div>
         </div>
 
-        <div class="product-grid" id="product-grid"></div>
+        <div class="fb-grid" id="product-grid"></div>
       </div>
     </section>
 
-    <!-- Section Éditoriale -->
-    <section class="campaign-split reveal" id="campaign">
-      <div class="campaign-split-grid">
-        <div class="campaign-split-img">
-          <img src="assets/campaign/group-earth-tones.jpg" alt="BELL Beauty in Motion collection studio" />
-        </div>
-        <div class="campaign-split-copy">
-          <div class="section-kicker">Service Conciergerie</div>
-          <h2>La force vous va si bien.</h2>
-          <p>
-            Chaque pièce est choisie dans des teintes douces et raffinées — espresso, cacao, crème, sable, noir, rose et bleu ciel. Passez commande, choisissez <strong>quand</strong> et <strong>où</strong> vous faire livrer, et notre équipe vous confirme personnellement sur WhatsApp.
-          </p>
-          <div class="campaign-cta-pair">
-            <a href="#collection" class="cta-underline">voir les tailles disponibles</a>
-            <a href="https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr" target="_blank" rel="noopener" class="btn-secondary">Suivre @bell_drc</a>
-          </div>
-        </div>
+    <!-- 50/50 Editorial Feature Split -->
+    <section class="fb-split" id="editorial">
+      <div class="fb-split-img">
+        <img src="assets/campaign/cream-seam-mat.jpg" alt="BELL Beauty in Motion studio look" />
+      </div>
+      <div class="fb-split-copy">
+        <div class="fb-split-kicker">La Signature BELL</div>
+        <h2>Conçue pour bouger. Pensée pour durer.</h2>
+        <p>
+          Du studio Pilates au café d’après-séance, chaque ensemble est produit en petite série. Commandez en ligne et choisissez le jour, l’heure et le lieu exact de livraison.
+        </p>
+        <a href="#collection" class="btn-fb">Commander maintenant</a>
       </div>
     </section>
 
-    <!-- Galerie Lookbook -->
-    <section class="section-block" id="lookbook">
+    <!-- Reverse 50/50 Split -->
+    <section class="fb-split">
+      <div class="fb-split-copy">
+        <div class="fb-split-kicker">Conciergerie WhatsApp</div>
+        <h2>Livraison à votre rythme.</h2>
+        <p>
+          Ajoutez vos pièces au panier, indiquez votre adresse à Lubumbashi et votre créneau horaire préféré. Notre équipe vous confirme directement sur WhatsApp.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+          <a href="https://wa.me/243971854123" target="_blank" rel="noopener" class="btn-fb">Écrire sur WhatsApp</a>
+          <a href="https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr" target="_blank" rel="noopener" class="btn-fb outline">@bell_drc</a>
+        </div>
+      </div>
+      <div class="fb-split-img">
+        <img src="assets/campaign/black-zip-ball-wide.jpg" alt="BELL Noir Studio" />
+      </div>
+    </section>
+
+    <!-- Clean 4-Column Lookbook -->
+    <section class="fb-section" id="lookbook">
       <div class="container">
-        <div class="section-header-min reveal">
+        <div class="fb-section-head">
           <div>
-            <div class="section-kicker">Lookbook · @bell_drc</div>
-            <h2 class="section-title">Beauty in Motion.</h2>
+            <h2 class="fb-section-title">Lookbook · @bell_drc</h2>
+            <p class="fb-section-sub">Touchez une photo pour l’ouvrir en plein écran.</p>
           </div>
-          <p class="section-desc">
-            Instants saisis en studio. Touchez une photo pour l’agrandir.
-          </p>
+          <a href="https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr" target="_blank" rel="noopener" class="btn-fb outline">Suivre sur Instagram</a>
         </div>
 
-        <div class="lookbook-grid" id="lookbook-grid"></div>
+        <div class="fb-lookbook" id="lookbook-grid"></div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer-min">
-    <div class="container footer-min-inner">
-      <div>
-        <img src="assets/brand/03_website/header_logo_cream.svg" alt="BELL — Beauty in Motion" class="footer-logo-img" />
-        <p class="footer-min-tagline">Bougez avec élégance. La force vous va si bien.</p>
-        <div class="footer-contact-row">
-          <a href="https://wa.me/243971854123" target="_blank" rel="noopener">WhatsApp : +243 971 854 123</a>
-          <span aria-hidden="true">·</span>
-          <a href="https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr" target="_blank" rel="noopener">Instagram : @bell_drc</a>
+  <!-- Minimalist Black Footer -->
+  <footer class="fb-footer">
+    <div class="container">
+      <div class="fb-footer-grid">
+        <div>
+          <img src="assets/brand/03_website/header_logo_cream.svg" alt="BELL — Beauty in Motion" class="fb-footer-logo" />
+          <p class="fb-footer-desc">
+            Tenues de sport féminines, minimalistes et sculptantes. Livraison personnalisée à Lubumbashi, RDC.
+          </p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#collection">Boutique</a></li>
+            <li><a href="#editorial">Collection</a></li>
+            <li><a href="#lookbook">Lookbook</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="https://wa.me/243971854123" target="_blank" rel="noopener">+243 971 854 123</a></li>
+            <li><a href="https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr" target="_blank" rel="noopener">Instagram @bell_drc</a></li>
+            <li>Lubumbashi, RDC</li>
+          </ul>
         </div>
       </div>
-      <nav class="footer-min-links" aria-label="Navigation pied de page">
-        <a href="#collection">Boutique</a>
-        <a href="#drop">Le Drop</a>
-        <a href="#lookbook">Lookbook</a>
-        <a href="https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr" target="_blank" rel="noopener">Instagram</a>
-      </nav>
-    </div>
-    <div class="container footer-min-bottom">
-      <span>© 2026 BELL — Beauty in Motion</span>
-      <span class="credit-line">Construit par <strong>David Mbula</strong></span>
+      <div class="fb-footer-bottom">
+        <span>© 2026 BELL — Beauty in Motion</span>
+        <span>Construit par <strong>David Mbula</strong></span>
+      </div>
     </div>
   </footer>
 
-  <!-- Barre Panier Flottante Mobile -->
+  <!-- Floating Mobile Quick-Bag Bar -->
   <button type="button" class="floating-bag-bar" id="floating-bag-bar" aria-label="Ouvrir votre panier">
-    <span>Voir le panier (<span class="bag-count">0</span>)</span>
-    <span>Livraison →</span>
+    <span>Panier (<span class="bag-count">0</span>)</span>
+    <span>Commander →</span>
   </button>
 
-  <!-- Modale Détail Produit -->
+  <!-- Product Detail Modal -->
   <div class="backdrop" id="product-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card">
       <button type="button" class="modal-close" id="modal-close-btn" aria-label="Fermer">×</button>
@@ -263,7 +227,7 @@
 
         <div>
           <div class="modal-label">Couleur — <span id="modal-color-name"></span></div>
-          <div class="swatch-row" id="modal-swatches"></div>
+          <div class="fb-swatches" id="modal-swatches"></div>
         </div>
 
         <div>
@@ -273,12 +237,12 @@
 
         <div id="modal-stock-alert" class="modal-stock-alert in"></div>
 
-        <button type="button" class="btn-primary btn-tall" id="modal-add-btn">Ajouter au panier</button>
+        <button type="button" class="btn-fb full" id="modal-add-btn">Ajouter au panier</button>
       </div>
     </div>
   </div>
 
-  <!-- Tiroir Panier + Livraison Personnalisée -->
+  <!-- Bag + Delivery Drawer -->
   <div class="drawer-backdrop" id="bag-drawer-backdrop" role="dialog" aria-modal="true" aria-label="Panier">
     <div class="drawer">
       <div class="drawer-head">
@@ -289,10 +253,9 @@
       <div class="drawer-scroll-area">
         <div class="drawer-items" id="bag-items"></div>
 
-        <!-- Formulaire Livraison Personnalisée -->
         <div class="delivery-card" id="delivery-section">
           <div class="delivery-head">
-            <span class="modal-kicker" style="margin:0;">Livraison Personnalisée</span>
+            <span class="modal-kicker">Livraison Personnalisée</span>
             <h4>Quand &amp; Où ?</h4>
           </div>
           <div class="delivery-fields">
@@ -305,26 +268,26 @@
               <input type="tel" id="del-phone" class="del-input" placeholder="+243 ..." autocomplete="tel" />
             </label>
             <label>
-              Lieu de livraison (Commune &amp; Adresse) *
-              <textarea id="del-address" class="del-input" rows="2" placeholder="Quartier, rue, point de repère..."></textarea>
+              Adresse de livraison (Lubumbashi) *
+              <textarea id="del-address" class="del-input" rows="2" placeholder="Commune, avenue, point de repère..."></textarea>
             </label>
             <div class="delivery-row-2">
               <label>
-                Date souhaitée *
+                Date *
                 <input type="date" id="del-date" class="del-input" />
               </label>
               <label>
-                Créneau horaire *
+                Créneau *
                 <select id="del-time" class="del-input">
                   <option value="Matin (09h00 – 12h00)">09h00 – 12h00</option>
                   <option value="Après-midi (12h00 – 16h00)" selected>12h00 – 16h00</option>
                   <option value="Soirée (16h00 – 19h00)">16h00 – 19h00</option>
-                  <option value="Express (Dès que possible)">Express / ASAP</option>
+                  <option value="Express (ASAP)">Express / ASAP</option>
                 </select>
               </label>
             </div>
             <label>
-              Note spéciale (Optionnel)
+              Note (Optionnel)
               <input type="text" id="del-note" class="del-input" placeholder="Emballage cadeau, appeler à l’arrivée..." />
             </label>
           </div>
@@ -336,33 +299,33 @@
           <span>Sous-total (USD)</span>
           <span id="bag-subtotal">$0</span>
         </div>
-        <button type="button" class="btn-primary btn-tall" id="whatsapp-order-btn">Confirmer sur WhatsApp</button>
+        <button type="button" class="btn-fb full" id="whatsapp-order-btn">Confirmer sur WhatsApp</button>
         <button type="button" class="btn-text" style="text-align:center;" id="copy-order-btn">Copier le récapitulatif</button>
       </div>
     </div>
   </div>
 
-  <!-- Confirmation de Commande Spéciale -->
+  <!-- Confirmation Modal -->
   <div class="backdrop" id="order-confirm-backdrop" role="dialog" aria-modal="true" aria-label="Commande préparée">
     <div class="confirm-card">
       <div class="confirm-check">✓</div>
-      <div class="section-kicker" style="margin-bottom:0.35rem;">Commande prête · <span id="confirm-ref">BELL-0000</span></div>
+      <div class="modal-kicker" style="margin-bottom:0.35rem;">Réf. <span id="confirm-ref">BELL-0000</span></div>
       <h2>Merci, <span id="confirm-name">Bell</span>.</h2>
       <p class="confirm-sub">
-        Votre commande personnalisée avec votre créneau de livraison est prête et s’ouvre sur WhatsApp (<strong>+243 971 854 123</strong>).
+        Votre commande est prête avec votre créneau de livraison et s’ouvre sur WhatsApp (<strong>+243 971 854 123</strong>).
       </p>
       <div class="confirm-details" id="confirm-details"></div>
       <div class="confirm-actions">
-        <a id="confirm-wa-link" href="https://wa.me/243971854123" target="_blank" rel="noopener" class="btn-primary btn-tall" style="width:100%;">Ouvrir WhatsApp</a>
+        <a id="confirm-wa-link" href="https://wa.me/243971854123" target="_blank" rel="noopener" class="btn-fb full">Ouvrir WhatsApp</a>
         <button type="button" class="btn-text" id="confirm-close-btn">Retour à la boutique</button>
       </div>
     </div>
   </div>
 
-  <!-- Lightbox Lookbook -->
-  <div class="backdrop" id="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Visionneuse photo">
+  <!-- Lightbox -->
+  <div class="backdrop" id="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Photo">
     <div class="lightbox-card">
-      <button type="button" class="modal-close" id="lightbox-close" aria-label="Fermer l’image">×</button>
+      <button type="button" class="modal-close" id="lightbox-close" aria-label="Fermer">×</button>
       <img id="lightbox-img" src="" alt="" />
     </div>
   </div>

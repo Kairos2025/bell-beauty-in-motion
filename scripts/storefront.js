@@ -1,4 +1,4 @@
-/* Logique boutique française, mobile-first et minimaliste — BELL Beauty in Motion */
+/* Fenty Beauty-Inspired Minimalist Storefront Logic — BELL Beauty in Motion */
 (function () {
   const S = window.BellStore;
   const esc = S.escapeHtml;
@@ -9,6 +9,7 @@
     sizeFilter: 'All',
     availability: 'All',
     selectedColorBySku: {},
+    selectedSizeBySku: {},
     modalSku: null,
     modalColorId: null,
     modalSize: 'S'
@@ -29,6 +30,11 @@
         const firstInStock = p.colors.find((c) => S.getColorTotal(c) > 0);
         state.selectedColorBySku[p.sku] = (firstInStock || p.colors[0]).id;
       }
+      const selColor = p.colors.find((c) => c.id === state.selectedColorBySku[p.sku]) || p.colors[0];
+      const curSz = state.selectedSizeBySku[p.sku];
+      if (!curSz || Number(selColor.sizes[curSz] || 0) <= 0) {
+        state.selectedSizeBySku[p.sku] = window.BELL_SIZES.find((sz) => Number(selColor.sizes[sz] || 0) > 0) || 'S';
+      }
     });
   }
 
@@ -38,29 +44,8 @@
     const today = new Date();
     dateInput.min = today.toISOString().slice(0, 10);
     if (!dateInput.value) {
-      const tomorrow = new Date(today.getTime() + 86400000);
-      dateInput.value = tomorrow.toISOString().slice(0, 10);
+      dateInput.value = new Date(today.getTime() + 86400000).toISOString().slice(0, 10);
     }
-  }
-
-  function initScrollReveal() {
-    const els = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('visible'));
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
-    els.forEach((el) => io.observe(el));
   }
 
   function renderCategories() {
@@ -70,7 +55,7 @@
     wrap.innerHTML = cats
       .map(
         (cat) =>
-          `<button type="button" class="chip-min ${state.category === cat ? 'active' : ''}" data-cat="${esc(cat)}">${esc(cat)}</button>`
+          `<button type="button" class="fb-tab ${state.category === cat ? 'active' : ''}" data-cat="${esc(cat)}">${esc(cat)}</button>`
       )
       .join('');
     wrap.querySelectorAll('button').forEach((btn) => {
@@ -103,18 +88,15 @@
     if (!filtered.length) {
       grid.innerHTML = `
         <div class="empty-state">
-          <h3>Aucun article dans cette sélection.</h3>
-          <p style="color:var(--ink-muted);margin:0 0 1.2rem;font-size:0.88rem;">Essayez toutes les tailles ou une autre catégorie.</p>
-          <button type="button" class="btn-secondary" id="clear-filters-btn">Tout voir</button>
+          <p style="margin:0 0 1rem;font-size:0.9rem;color:var(--muted);">Aucun article dans cette sélection.</p>
+          <button type="button" class="btn-fb outline" id="clear-filters-btn">Tout voir</button>
         </div>`;
       document.getElementById('clear-filters-btn')?.addEventListener('click', () => {
         state.category = 'Tout';
         state.sizeFilter = 'All';
         state.availability = 'All';
-        const sf = document.getElementById('size-filter');
-        const af = document.getElementById('availability-filter');
-        if (sf) sf.value = 'All';
-        if (af) af.value = 'All';
+        document.getElementById('size-filter').value = 'All';
+        document.getElementById('availability-filter').value = 'All';
         renderCategories();
         renderProducts();
       });
@@ -122,24 +104,25 @@
     }
 
     grid.innerHTML = filtered
-      .map((p, idx) => {
+      .map((p) => {
         const total = S.getProductTotal(p);
         const selColor = p.colors.find((c) => c.id === state.selectedColorBySku[p.sku]) || p.colors[0];
-        const colorTotal = S.getColorTotal(selColor);
+        const selSize = state.selectedSizeBySku[p.sku];
+        const selQty = Math.max(0, Number(selColor.sizes[selSize] || 0));
         const isModelSoldOut = total === 0;
-        const isColorSoldOut = !isModelSoldOut && colorTotal === 0;
+        const isColorSoldOut = !isModelSoldOut && S.getColorTotal(selColor) === 0;
 
-        const cornerBadge = isModelSoldOut
-          ? `<span class="min-badge out">Épuisé</span>`
+        const tagHtml = isModelSoldOut
+          ? `<span class="fb-tag out">Épuisé</span>`
           : isColorSoldOut
-            ? `<span class="min-badge out">Couleur épuisée</span>`
-            : '';
+            ? `<span class="fb-tag out">Épuisé</span>`
+            : `<span class="fb-tag">Studio</span>`;
 
         const swatchesHtml = p.colors
           .map((c) => {
             const cTot = S.getColorTotal(c);
             return `<button type="button"
-              class="swatch-min ${c.id === selColor.id ? 'active' : ''} ${cTot === 0 ? 'is-empty' : ''}"
+              class="fb-swatch ${c.id === selColor.id ? 'active' : ''} ${cTot === 0 ? 'is-empty' : ''}"
               style="background:${esc(c.hex)};"
               title="${esc(c.name)}${cTot === 0 ? ' — Épuisé' : ''}"
               aria-label="Choisir la couleur ${esc(c.name)}"
@@ -150,34 +133,44 @@
 
         const sizesHtml = window.BELL_SIZES.map((sz) => {
           const qty = Math.max(0, Number(selColor.sizes[sz] || 0));
-          const cls = qty === 0 ? 'empty' : '';
-          return `<span class="size-dot ${cls}" title="${qty === 0 ? `Taille ${sz} épuisée` : `Taille ${sz} disponible`}">${sz}</span>`;
+          const isEmpty = qty === 0;
+          return `<button type="button"
+            class="fb-size-btn ${selSize === sz && !isEmpty ? 'active' : ''} ${isEmpty ? 'empty' : ''}"
+            data-pick-sku="${esc(p.sku)}"
+            data-pick-size="${sz}"
+            ${isEmpty ? 'disabled' : ''}
+            title="${isEmpty ? `Taille ${sz} épuisée` : `Taille ${sz}`}">${sz}</button>`;
         }).join('');
 
         return `
-        <article class="product-card-min reveal ${isModelSoldOut ? 'is-sold-out' : ''}" style="transition-delay:${(idx % 3) * 70}ms;">
-          <div class="product-media-min" data-open-sku="${esc(p.sku)}">
+        <article class="fb-card ${isModelSoldOut ? 'is-sold-out' : ''}">
+          <div class="fb-card-media" data-open-sku="${esc(p.sku)}">
             <img class="primary-img" src="${esc(p.catalogImage)}" alt="${esc(p.name)}" loading="lazy" />
-            ${p.hoverImage ? `<img class="hover-img" src="${esc(p.hoverImage)}" alt="${esc(p.name)} porté" loading="lazy" />` : ''}
-            ${cornerBadge}
-            <div class="quick-tap-hint">${isModelSoldOut ? 'Épuisé' : 'Aperçu rapide'}</div>
+            ${p.hoverImage ? `<img class="hover-img" src="${esc(p.hoverImage)}" alt="${esc(p.name)}" loading="lazy" />` : ''}
+            ${tagHtml}
           </div>
-          <div class="product-info-min">
-            <div class="product-row-min">
-              <h3 class="product-title-min" data-open-sku="${esc(p.sku)}">${esc(p.name)}</h3>
-              <span class="product-price-min">${esc(S.formatMoney(p.price, settings))}</span>
+          <div class="fb-card-body">
+            <div class="fb-card-top">
+              <h3 class="fb-card-title" data-open-sku="${esc(p.sku)}">${esc(p.name)}</h3>
+              <span class="fb-card-price">${esc(S.formatMoney(p.price, settings))}</span>
             </div>
-            <div class="product-sub-min">
-              <span>${esc(selColor.name)}</span>
-              <span class="size-inline-min">${sizesHtml}</span>
+            <div class="fb-card-shade">${esc(selColor.name)}${selQty === 1 ? ' · Dernière pièce' : ''}</div>
+            <div class="fb-swatches">${swatchesHtml}</div>
+            <div class="fb-sizes">${sizesHtml}</div>
+            <div class="fb-card-cta">
+              <button type="button"
+                class="btn-fb outline full"
+                data-quick-add="${esc(p.sku)}"
+                ${selQty === 0 ? 'disabled' : ''}>
+                ${selQty === 0 ? 'Épuisé' : 'Ajouter au panier'}
+              </button>
             </div>
-            <div class="swatch-row-min">${swatchesHtml}</div>
           </div>
         </article>`;
       })
       .join('');
 
-    grid.querySelectorAll('.swatch-min').forEach((btn) => {
+    grid.querySelectorAll('.fb-swatch').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         state.selectedColorBySku[btn.dataset.sku] = btn.dataset.color;
@@ -185,11 +178,25 @@
       });
     });
 
+    grid.querySelectorAll('[data-pick-size]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.selectedSizeBySku[btn.dataset.pickSku] = btn.dataset.pickSize;
+        renderProducts();
+      });
+    });
+
+    grid.querySelectorAll('[data-quick-add]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const sku = btn.dataset.quickAdd;
+        addToBag(sku, state.selectedColorBySku[sku], state.selectedSizeBySku[sku]);
+      });
+    });
+
     grid.querySelectorAll('[data-open-sku]').forEach((el) => {
       el.addEventListener('click', () => openModal(el.dataset.openSku));
     });
-
-    initScrollReveal();
   }
 
   function openModal(sku) {
@@ -197,8 +204,7 @@
     if (!product) return;
     state.modalSku = sku;
     state.modalColorId = state.selectedColorBySku[sku] || product.colors[0].id;
-    const color = product.colors.find((c) => c.id === state.modalColorId) || product.colors[0];
-    state.modalSize = window.BELL_SIZES.find((sz) => Number(color.sizes[sz] || 0) > 0) || 'S';
+    state.modalSize = state.selectedSizeBySku[sku] || 'S';
     renderModal();
     document.getElementById('product-modal-backdrop').classList.add('open');
   }
@@ -223,7 +229,7 @@
     const alertEl = document.getElementById('modal-stock-alert');
     if (qty === 0) {
       alertEl.className = 'modal-stock-alert out';
-      alertEl.textContent = `Épuisé en ${color.name}, taille ${state.modalSize}. Veuillez choisir une autre option.`;
+      alertEl.textContent = `Épuisé en ${color.name}, taille ${state.modalSize}.`;
     } else if (qty === 1) {
       alertEl.className = 'modal-stock-alert low';
       alertEl.textContent = `Dernière pièce disponible en ${color.name}, taille ${state.modalSize}.`;
@@ -237,14 +243,13 @@
       .map((c) => {
         const cTot = S.getColorTotal(c);
         return `<button type="button"
-          class="swatch-min lg ${c.id === color.id ? 'active' : ''} ${cTot === 0 ? 'is-empty' : ''}"
+          class="fb-swatch lg ${c.id === color.id ? 'active' : ''} ${cTot === 0 ? 'is-empty' : ''}"
           style="background:${esc(c.hex)};"
-          title="${esc(c.name)}${cTot === 0 ? ' — Épuisé' : ''}"
+          title="${esc(c.name)}"
           data-m-color="${esc(c.id)}"></button>`;
       })
       .join('');
-    document.getElementById('modal-color-name').textContent =
-      S.getColorTotal(color) === 0 ? `${color.name} (Épuisé)` : color.name;
+    document.getElementById('modal-color-name').textContent = color.name;
     swatches.querySelectorAll('button').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.modalColorId = btn.dataset.mColor;
@@ -284,7 +289,7 @@
   function addToBag(sku, colorId, size) {
     const avail = S.getStockQty(inventory, sku, colorId, size);
     if (avail <= 0) {
-      S.showToast('Cette taille est actuellement épuisée.');
+      S.showToast('Cette taille est épuisée.');
       return;
     }
     const existing = bag.find((i) => i.sku === sku && i.colorId === colorId && i.size === size);
@@ -301,7 +306,6 @@
     renderBag();
     closeModal();
     openBag();
-    S.showToast('Ajouté — choisissez votre créneau de livraison.');
   }
 
   function validateBagAgainstStock() {
@@ -318,21 +322,15 @@
     validateBagAgainstStock();
     const count = bag.reduce((sum, i) => sum + i.qty, 0);
     document.querySelectorAll('.bag-count').forEach((el) => (el.textContent = count));
-
-    const floatBar = document.getElementById('floating-bag-bar');
-    if (floatBar) floatBar.classList.toggle('show', count > 0);
-
-    const deliverySec = document.getElementById('delivery-section');
-    if (deliverySec) deliverySec.style.display = bag.length ? 'block' : 'none';
+    document.getElementById('floating-bag-bar')?.classList.toggle('show', count > 0);
+    const delSec = document.getElementById('delivery-section');
+    if (delSec) delSec.style.display = bag.length ? 'block' : 'none';
 
     const container = document.getElementById('bag-items');
     if (!container) return;
 
     if (!bag.length) {
-      container.innerHTML = `<div style="text-align:center;padding:3rem 1rem;color:var(--ink-muted);">
-        <p style="font-family:var(--font-serif);font-style:italic;font-size:1.55rem;margin:0 0 0.4rem;">Votre panier est vide.</p>
-        <p style="font-size:0.84rem;margin:0;">Choisissez une pièce studio pour programmer la livraison.</p>
-      </div>`;
+      container.innerHTML = `<div style="text-align:center;padding:3rem 1rem;color:var(--muted);font-size:0.86rem;">Votre panier est vide.</div>`;
       document.getElementById('bag-subtotal').textContent = S.formatMoney(0, settings);
       return;
     }
@@ -350,12 +348,12 @@
           <div class="bag-item-meta">
             <h4>${esc(product.name)}</h4>
             <p>${esc(color ? color.name : item.colorId)} · Taille ${esc(item.size)}</p>
-            <p style="color:var(--ink-subtle);font-size:0.74rem;margin-top:2px;">${esc(S.formatMoney(product.price, settings))} USD</p>
+            <p style="font-weight:600;color:var(--black);margin-top:2px;">${esc(S.formatMoney(product.price, settings))} USD</p>
             <div class="bag-qty-row">
               <div class="stepper">
-                <button type="button" data-bag-dec="${idx}" aria-label="Diminuer la quantité">−</button>
+                <button type="button" data-bag-dec="${idx}" aria-label="Diminuer">−</button>
                 <span>${item.qty}</span>
-                <button type="button" data-bag-inc="${idx}" aria-label="Augmenter la quantité">+</button>
+                <button type="button" data-bag-inc="${idx}" aria-label="Augmenter">+</button>
               </div>
               <button type="button" class="btn-text" data-bag-rm="${idx}">Retirer</button>
             </div>
@@ -418,7 +416,7 @@
   function buildOrderMessage(ref, d) {
     let total = 0;
     const lines = [
-      `✨ NOUVELLE COMMANDE BELL — ${ref}`,
+      `NOUVELLE COMMANDE BELL — ${ref}`,
       'BELL — Beauty in Motion',
       '────────────────────'
     ];
@@ -435,15 +433,13 @@
     lines.push(`Sous-total : ${S.formatMoney(total, settings)} USD`);
     if (d && (d.name || d.address)) {
       lines.push('');
-      lines.push('📍 DÉTAILS DE LIVRAISON');
+      lines.push('LIVRAISON');
       if (d.name) lines.push(`Nom : ${d.name}`);
       if (d.phone) lines.push(`Téléphone : ${d.phone}`);
       if (d.address) lines.push(`Où : ${d.address}`);
       if (d.date) lines.push(`Quand : ${d.date} · ${d.time}`);
       if (d.note) lines.push(`Note : ${d.note}`);
     }
-    lines.push('');
-    lines.push('Envoyé depuis la boutique BELL 🤍');
     return lines.join('\n');
   }
 
@@ -459,93 +455,63 @@
   function renderLookbook() {
     const grid = document.getElementById('lookbook-grid');
     if (!grid) return;
-    grid.innerHTML = window.BELL_LOOKBOOK.map(
-      (item, idx) => `
-      <div class="lookbook-item reveal ${item.wide ? 'wide' : ''}" style="transition-delay:${(idx % 4) * 55}ms;" data-lb-src="${esc(item.src)}" data-lb-cap="${esc(item.caption)}">
-        <img src="${esc(item.src)}" alt="${esc(item.caption)}" loading="lazy" />
-      </div>`
-    ).join('');
+    grid.innerHTML = window.BELL_LOOKBOOK.slice(0, 12)
+      .map(
+        (item) => `
+        <div class="fb-lb-item" data-lb-src="${esc(item.src)}" data-lb-cap="${esc(item.caption)}">
+          <img src="${esc(item.src)}" alt="${esc(item.caption)}" loading="lazy" />
+        </div>`
+      )
+      .join('');
 
     const lbBackdrop = document.getElementById('lightbox-backdrop');
     const lbImg = document.getElementById('lightbox-img');
-    grid.querySelectorAll('.lookbook-item').forEach((el) => {
+    grid.querySelectorAll('.fb-lb-item').forEach((el) => {
       el.addEventListener('click', () => {
         lbImg.src = el.dataset.lbSrc;
         lbImg.alt = el.dataset.lbCap;
         lbBackdrop.classList.add('open');
       });
     });
-    initScrollReveal();
   }
 
   function wireEvents() {
     const mBackdrop = document.getElementById('mobile-nav-backdrop');
     document.getElementById('mobile-menu-btn')?.addEventListener('click', () => mBackdrop?.classList.add('open'));
     document.getElementById('mobile-nav-close')?.addEventListener('click', () => mBackdrop?.classList.remove('open'));
-    mBackdrop?.addEventListener('click', (e) => {
-      if (e.target === mBackdrop) mBackdrop.classList.remove('open');
-    });
-    document.querySelectorAll('.m-nav-link').forEach((a) => {
-      a.addEventListener('click', () => mBackdrop?.classList.remove('open'));
-    });
+    mBackdrop?.addEventListener('click', (e) => { if (e.target === mBackdrop) mBackdrop.classList.remove('open'); });
+    document.querySelectorAll('.m-nav-link').forEach((a) => a.addEventListener('click', () => mBackdrop?.classList.remove('open')));
 
-    document.getElementById('size-filter')?.addEventListener('change', (e) => {
-      state.sizeFilter = e.target.value;
-      renderProducts();
-    });
-    document.getElementById('availability-filter')?.addEventListener('change', (e) => {
-      state.availability = e.target.value;
-      renderProducts();
-    });
+    document.getElementById('size-filter')?.addEventListener('change', (e) => { state.sizeFilter = e.target.value; renderProducts(); });
+    document.getElementById('availability-filter')?.addEventListener('change', (e) => { state.availability = e.target.value; renderProducts(); });
 
     document.getElementById('modal-close-btn')?.addEventListener('click', closeModal);
-    document.getElementById('product-modal-backdrop')?.addEventListener('click', (e) => {
-      if (e.target.id === 'product-modal-backdrop') closeModal();
-    });
-    document.getElementById('modal-add-btn')?.addEventListener('click', () => {
-      if (state.modalSku) addToBag(state.modalSku, state.modalColorId, state.modalSize);
-    });
+    document.getElementById('product-modal-backdrop')?.addEventListener('click', (e) => { if (e.target.id === 'product-modal-backdrop') closeModal(); });
+    document.getElementById('modal-add-btn')?.addEventListener('click', () => { if (state.modalSku) addToBag(state.modalSku, state.modalColorId, state.modalSize); });
 
     document.getElementById('open-bag-btn')?.addEventListener('click', openBag);
     document.getElementById('floating-bag-bar')?.addEventListener('click', openBag);
     document.getElementById('close-bag-btn')?.addEventListener('click', closeBag);
-    document.getElementById('bag-drawer-backdrop')?.addEventListener('click', (e) => {
-      if (e.target.id === 'bag-drawer-backdrop') closeBag();
-    });
+    document.getElementById('bag-drawer-backdrop')?.addEventListener('click', (e) => { if (e.target.id === 'bag-drawer-backdrop') closeBag(); });
 
     document.getElementById('copy-order-btn')?.addEventListener('click', () => {
-      if (!bag.length) {
-        S.showToast('Votre panier est vide.');
-        return;
-      }
+      if (!bag.length) return S.showToast('Votre panier est vide.');
       const msg = buildOrderMessage(generateOrderRef(), getDeliveryDetails());
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(msg).then(() => S.showToast('Récapitulatif copié.'));
-      } else {
-        window.prompt('Copiez votre commande :', msg);
-      }
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(msg).then(() => S.showToast('Récapitulatif copié.'));
+      else window.prompt('Copiez votre commande :', msg);
     });
 
     document.getElementById('whatsapp-order-btn')?.addEventListener('click', () => {
-      if (!bag.length) {
-        S.showToast('Votre panier est vide.');
-        return;
-      }
+      if (!bag.length) return S.showToast('Votre panier est vide.');
       const d = getDeliveryDetails();
       if (!d.name || !d.phone || !d.address || !d.date) {
         S.showToast('Veuillez renseigner nom, téléphone, adresse et date.');
         document.getElementById('delivery-section')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        if (!d.name) document.getElementById('del-name')?.focus();
-        else if (!d.phone) document.getElementById('del-phone')?.focus();
-        else if (!d.address) document.getElementById('del-address')?.focus();
-        else if (!d.date) document.getElementById('del-date')?.focus();
         return;
       }
-
       const ref = generateOrderRef();
       const msg = buildOrderMessage(ref, d);
       const waUrl = `https://wa.me/${getWaNumber()}?text=${encodeURIComponent(msg)}`;
-
       document.getElementById('confirm-ref').textContent = ref;
       document.getElementById('confirm-name').textContent = d.name.split(' ')[0];
       document.getElementById('confirm-wa-link').href = waUrl;
@@ -554,7 +520,6 @@
         <div><strong>Quand :</strong> ${esc(d.date)} · ${esc(d.time)}</div>
         <div><strong>Contact :</strong> ${esc(d.phone)}</div>
         ${d.note ? `<div><strong>Note :</strong> ${esc(d.note)}</div>` : ''}`;
-
       closeBag();
       document.getElementById('order-confirm-backdrop').classList.add('open');
       window.open(waUrl, '_blank', 'noopener');
@@ -562,20 +527,15 @@
 
     const confirmBackdrop = document.getElementById('order-confirm-backdrop');
     document.getElementById('confirm-close-btn')?.addEventListener('click', () => confirmBackdrop?.classList.remove('open'));
-    confirmBackdrop?.addEventListener('click', (e) => {
-      if (e.target === confirmBackdrop) confirmBackdrop.classList.remove('open');
-    });
+    confirmBackdrop?.addEventListener('click', (e) => { if (e.target === confirmBackdrop) confirmBackdrop.classList.remove('open'); });
 
     const lbBackdrop = document.getElementById('lightbox-backdrop');
     document.getElementById('lightbox-close')?.addEventListener('click', () => lbBackdrop.classList.remove('open'));
-    lbBackdrop?.addEventListener('click', (e) => {
-      if (e.target === lbBackdrop) lbBackdrop.classList.remove('open');
-    });
+    lbBackdrop?.addEventListener('click', (e) => { if (e.target === lbBackdrop) lbBackdrop.classList.remove('open'); });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closeModal();
-        closeBag();
+        closeModal(); closeBag();
         mBackdrop?.classList.remove('open');
         confirmBackdrop?.classList.remove('open');
         lbBackdrop?.classList.remove('open');
@@ -588,9 +548,6 @@
         settings = S.getSettings();
         renderProducts();
         renderBag();
-        if (document.getElementById('product-modal-backdrop').classList.contains('open')) {
-          renderModal();
-        }
       }
     });
   }
@@ -600,6 +557,5 @@
   renderProducts();
   renderBag();
   renderLookbook();
-  initScrollReveal();
   wireEvents();
 })();
