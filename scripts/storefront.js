@@ -455,7 +455,7 @@
   function renderLookbook() {
     const grid = document.getElementById('lookbook-grid');
     if (!grid) return;
-    grid.innerHTML = window.BELL_LOOKBOOK.slice(0, 12)
+    grid.innerHTML = window.BELL_LOOKBOOK
       .map(
         (item) => `
         <div class="fb-lb-item" data-lb-src="${esc(item.src)}" data-lb-cap="${esc(item.caption)}">
