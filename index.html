@@ -196,21 +196,45 @@
       </div>
     </section>
 
-    <!-- Editorial Magazine Lookbook Gallery -->
-    <section class="lb-section" id="lookbook">
+    <!-- Dark Espresso Runway Spotlight Lookbook -->
+    <section class="runway-lb" id="lookbook">
       <div class="container">
-        <div class="lb-header lb-reveal">
+        <div class="runway-top">
           <div>
-            <div class="bell-kicker">Archives Studio · @bell_drc</div>
-            <h2 class="lb-title">Le Lookbook.</h2>
-            <p class="lb-sub">14 instants saisis en studio. Touchez une image pour l’explorer en plein écran.</p>
+            <div class="runway-kicker">Archives Studio · @bell_drc</div>
+            <h2 class="runway-title">Le Lookbook.</h2>
           </div>
-          <a href="https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr" target="_blank" rel="noopener" class="lb-ig-btn">
+          <a href="https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr" target="_blank" rel="noopener" class="runway-ig">
             Suivre @bell_drc ↗
           </a>
         </div>
 
-        <div class="lb-editorial-grid" id="lookbook-grid"></div>
+        <div class="runway-stage">
+          <div class="runway-main-frame" id="runway-open-full" role="button" tabindex="0" aria-label="Ouvrir en plein écran">
+            <img id="runway-main-img" src="assets/campaign/group-earth-tones.jpg" alt="Édition Terre & Crème" />
+            <span class="runway-zoom-pill">Plein écran ↗</span>
+          </div>
+
+          <div class="runway-info">
+            <div class="runway-index" id="runway-index">01</div>
+            <div class="runway-caption" id="runway-caption">Édition Terre &amp; Crème</div>
+            <p class="runway-sub">
+              Sélection officielle capturée en studio pour <strong>BELL — Beauty in Motion</strong>. Parcourez les 14 looks ci-dessous.
+            </p>
+
+            <div class="runway-progress" aria-hidden="true">
+              <div class="runway-progress-fill" id="runway-progress-fill"></div>
+            </div>
+
+            <div class="runway-controls">
+              <button type="button" class="runway-btn" id="runway-prev" aria-label="Look précédent">← Précédent</button>
+              <button type="button" class="runway-btn primary" id="runway-next" aria-label="Look suivant">Suivant →</button>
+            </div>
+            <div class="runway-count" id="runway-count">LOOK 01 / 14</div>
+          </div>
+        </div>
+
+        <div class="runway-strip" id="lookbook-grid" aria-label="Galerie de looks"></div>
       </div>
     </section>
   </main>

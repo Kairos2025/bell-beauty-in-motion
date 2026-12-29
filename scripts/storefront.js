@@ -469,48 +469,61 @@
     if (lbCount) lbCount.textContent = `${String(currentLbIndex + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
   }
 
+  function setRunwayLook(idx) {
+    const list = window.BELL_LOOKBOOK;
+    if (!list.length) return;
+    currentLbIndex = (idx + list.length) % list.length;
+    const item = list[currentLbIndex];
+
+    const mainImg = document.getElementById('runway-main-img');
+    if (mainImg) {
+      mainImg.classList.add('is-switching');
+      setTimeout(() => {
+        mainImg.src = item.src;
+        mainImg.alt = item.caption;
+        mainImg.classList.remove('is-switching');
+      }, 140);
+    }
+
+    const idxEl = document.getElementById('runway-index');
+    const capEl = document.getElementById('runway-caption');
+    const cntEl = document.getElementById('runway-count');
+    const fillEl = document.getElementById('runway-progress-fill');
+    if (idxEl) idxEl.textContent = String(currentLbIndex + 1).padStart(2, '0');
+    if (capEl) capEl.textContent = item.caption;
+    if (cntEl) cntEl.textContent = `LOOK ${String(currentLbIndex + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
+    if (fillEl) fillEl.style.width = `${((currentLbIndex + 1) / list.length) * 100}%`;
+
+    document.querySelectorAll('.runway-thumb').forEach((btn, i) => {
+      btn.classList.toggle('active', i === currentLbIndex);
+      if (i === currentLbIndex) btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    });
+  }
+
   function renderLookbook() {
-    const grid = document.getElementById('lookbook-grid');
-    if (!grid) return;
-    grid.innerHTML = window.BELL_LOOKBOOK
+    const strip = document.getElementById('lookbook-grid');
+    if (!strip) return;
+    strip.innerHTML = window.BELL_LOOKBOOK
       .map(
         (item, idx) => `
-        <div class="lb-tile ${item.wide ? 'wide' : ''}" style="--d:${(idx % 4) * 60}ms;" data-lb-idx="${idx}">
+        <button type="button" class="runway-thumb ${idx === 0 ? 'active' : ''}" data-rw-idx="${idx}" aria-label="${esc(item.caption)}">
           <img src="${esc(item.src)}" alt="${esc(item.caption)}" loading="lazy" />
-          <span class="lb-tile-index">${String(idx + 1).padStart(2, '0')}</span>
-          <div class="lb-tile-overlay">
-            <span class="lb-cap-text">${esc(item.caption)}</span>
-            <span class="lb-zoom-icon">Voir ↗</span>
-          </div>
-        </div>`
+        </button>`
       )
       .join('');
 
-    const lbBackdrop = document.getElementById('lightbox-backdrop');
-    grid.querySelectorAll('.lb-tile').forEach((el) => {
-      el.addEventListener('click', () => {
-        showLightboxAt(Number(el.dataset.lbIdx));
-        lbBackdrop.classList.add('open');
-      });
+    strip.querySelectorAll('.runway-thumb').forEach((btn) => {
+      btn.addEventListener('click', () => setRunwayLook(Number(btn.dataset.rwIdx)));
     });
 
-    const revealTargets = document.querySelectorAll('.lb-tile, .lb-reveal');
-    if (!('IntersectionObserver' in window)) {
-      revealTargets.forEach((el) => el.classList.add('in-view'));
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    revealTargets.forEach((el) => io.observe(el));
+    document.getElementById('runway-prev')?.addEventListener('click', () => setRunwayLook(currentLbIndex - 1));
+    document.getElementById('runway-next')?.addEventListener('click', () => setRunwayLook(currentLbIndex + 1));
+    document.getElementById('runway-open-full')?.addEventListener('click', () => {
+      showLightboxAt(currentLbIndex);
+      document.getElementById('lightbox-backdrop')?.classList.add('open');
+    });
+
+    setRunwayLook(0);
   }
 
   function wireEvents() {
