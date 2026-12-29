@@ -454,27 +454,63 @@
     document.getElementById('bag-drawer-backdrop').classList.remove('open');
   }
 
+  let currentLbIndex = 0;
+
+  function showLightboxAt(idx) {
+    const list = window.BELL_LOOKBOOK;
+    if (!list.length) return;
+    currentLbIndex = (idx + list.length) % list.length;
+    const item = list[currentLbIndex];
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lb-caption');
+    const lbCount = document.getElementById('lb-counter');
+    if (lbImg) { lbImg.src = item.src; lbImg.alt = item.caption; }
+    if (lbCap) lbCap.textContent = item.caption;
+    if (lbCount) lbCount.textContent = `${String(currentLbIndex + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
+  }
+
   function renderLookbook() {
     const grid = document.getElementById('lookbook-grid');
     if (!grid) return;
     grid.innerHTML = window.BELL_LOOKBOOK
       .map(
-        (item) => `
-        <div class="fb-lb-item" data-lb-src="${esc(item.src)}" data-lb-cap="${esc(item.caption)}">
+        (item, idx) => `
+        <div class="lb-tile ${item.wide ? 'wide' : ''}" style="--d:${(idx % 4) * 60}ms;" data-lb-idx="${idx}">
           <img src="${esc(item.src)}" alt="${esc(item.caption)}" loading="lazy" />
+          <span class="lb-tile-index">${String(idx + 1).padStart(2, '0')}</span>
+          <div class="lb-tile-overlay">
+            <span class="lb-cap-text">${esc(item.caption)}</span>
+            <span class="lb-zoom-icon">Voir ↗</span>
+          </div>
         </div>`
       )
       .join('');
 
     const lbBackdrop = document.getElementById('lightbox-backdrop');
-    const lbImg = document.getElementById('lightbox-img');
-    grid.querySelectorAll('.fb-lb-item').forEach((el) => {
+    grid.querySelectorAll('.lb-tile').forEach((el) => {
       el.addEventListener('click', () => {
-        lbImg.src = el.dataset.lbSrc;
-        lbImg.alt = el.dataset.lbCap;
+        showLightboxAt(Number(el.dataset.lbIdx));
         lbBackdrop.classList.add('open');
       });
     });
+
+    const revealTargets = document.querySelectorAll('.lb-tile, .lb-reveal');
+    if (!('IntersectionObserver' in window)) {
+      revealTargets.forEach((el) => el.classList.add('in-view'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    revealTargets.forEach((el) => io.observe(el));
   }
 
   function wireEvents() {
@@ -533,9 +569,15 @@
 
     const lbBackdrop = document.getElementById('lightbox-backdrop');
     document.getElementById('lightbox-close')?.addEventListener('click', () => lbBackdrop.classList.remove('open'));
+    document.getElementById('lb-prev')?.addEventListener('click', (e) => { e.stopPropagation(); showLightboxAt(currentLbIndex - 1); });
+    document.getElementById('lb-next')?.addEventListener('click', (e) => { e.stopPropagation(); showLightboxAt(currentLbIndex + 1); });
     lbBackdrop?.addEventListener('click', (e) => { if (e.target === lbBackdrop) lbBackdrop.classList.remove('open'); });
 
     document.addEventListener('keydown', (e) => {
+      if (lbBackdrop?.classList.contains('open')) {
+        if (e.key === 'ArrowLeft') showLightboxAt(currentLbIndex - 1);
+        if (e.key === 'ArrowRight') showLightboxAt(currentLbIndex + 1);
+      }
       if (e.key === 'Escape') {
         closeModal(); closeBag();
         mBackdrop?.classList.remove('open');

@@ -196,18 +196,21 @@
       </div>
     </section>
 
-    <!-- Clean 4-Column Lookbook -->
-    <section class="fb-section" id="lookbook">
+    <!-- Editorial Magazine Lookbook Gallery -->
+    <section class="lb-section" id="lookbook">
       <div class="container">
-        <div class="fb-section-head">
+        <div class="lb-header lb-reveal">
           <div>
-            <h2 class="fb-section-title">Lookbook · @bell_drc</h2>
-            <p class="fb-section-sub">Touchez une photo pour l’ouvrir en plein écran.</p>
+            <div class="bell-kicker">Archives Studio · @bell_drc</div>
+            <h2 class="lb-title">Le Lookbook.</h2>
+            <p class="lb-sub">14 instants saisis en studio. Touchez une image pour l’explorer en plein écran.</p>
           </div>
-          <a href="https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr" target="_blank" rel="noopener" class="btn-fb outline">Suivre sur Instagram</a>
+          <a href="https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr" target="_blank" rel="noopener" class="lb-ig-btn">
+            Suivre @bell_drc ↗
+          </a>
         </div>
 
-        <div class="fb-lookbook" id="lookbook-grid"></div>
+        <div class="lb-editorial-grid" id="lookbook-grid"></div>
       </div>
     </section>
   </main>
@@ -364,11 +367,17 @@
     </div>
   </div>
 
-  <!-- Lightbox -->
-  <div class="backdrop" id="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Photo">
-    <div class="lightbox-card">
-      <button type="button" class="modal-close" id="lightbox-close" aria-label="Fermer">×</button>
+  <!-- Enhanced Lookbook Lightbox with Prev / Next -->
+  <div class="backdrop" id="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Lookbook plein écran">
+    <div class="lb-modal">
+      <button type="button" class="lb-modal-close" id="lightbox-close" aria-label="Fermer">×</button>
+      <button type="button" class="lb-nav prev" id="lb-prev" aria-label="Photo précédente">‹</button>
+      <button type="button" class="lb-nav next" id="lb-next" aria-label="Photo suivante">›</button>
       <img id="lightbox-img" src="" alt="" />
+      <div class="lb-modal-bar">
+        <span id="lb-caption"></span>
+        <span id="lb-counter" class="lb-counter">01 / 14</span>
+      </div>
     </div>
   </div>
 
