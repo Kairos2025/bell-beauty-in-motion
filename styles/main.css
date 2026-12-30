@@ -3359,3 +3359,250 @@ html, body {
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   Bold & Audacious Manifesto Story + Dark Espresso Services + Sharp Catalogue
+   ========================================================================== */
+
+/* 1. Bold Manifesto Story */
+.manifesto-section {
+  background: #ffffff;
+  padding: clamp(4.2rem, 8vw, 7rem) 0;
+  border-bottom: 1px solid #e7dfd4;
+}
+
+.manifesto-top {
+  max-width: 920px;
+  margin-bottom: clamp(2rem, 4vw, 3.2rem);
+}
+
+.manifesto-title {
+  margin: 0.35rem 0 1.1rem;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 6.8vw, 5.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: #141110;
+}
+
+.manifesto-title span {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+  color: #4a2412;
+  letter-spacing: -0.02em;
+}
+
+.manifesto-line {
+  margin: 0;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  color: #6b5142;
+  letter-spacing: 0.01em;
+}
+
+.manifesto-line strong {
+  color: #141110;
+}
+
+.manifesto-visual {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 680px;
+  overflow: hidden;
+  background: #efe8de;
+}
+
+.manifesto-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  transition: transform 1s var(--ease);
+}
+
+.manifesto-visual:hover img {
+  transform: scale(1.025);
+}
+
+.manifesto-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 2px solid #141110;
+  border-bottom: 1px solid #e7dfd4;
+  margin-top: 1.5rem;
+}
+
+.manifesto-stats div {
+  padding: 1.4rem 1rem 1.4rem 0;
+  border-right: 1px solid #e7dfd4;
+}
+
+.manifesto-stats div:not(:first-child) {
+  padding-left: 1.4rem;
+}
+
+.manifesto-stats div:last-child {
+  border-right: 0;
+}
+
+.manifesto-stats strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1;
+  color: #4a2412;
+}
+
+.manifesto-stats span {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a5a3c;
+}
+
+/* 2. Bold Dark Espresso Services Rows */
+.srv-bold {
+  background: #1b110b;
+  color: #f3ece2;
+  padding: clamp(4.2rem, 8vw, 6.6rem) 0;
+  border-bottom: 1px solid rgba(217, 195, 165, 0.16);
+}
+
+.srv-bold-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid rgba(217, 195, 165, 0.25);
+}
+
+.srv-bold-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  line-height: 0.94;
+  color: #f3ece2;
+}
+
+.srv-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.srv-row {
+  display: grid;
+  grid-template-columns: 74px 1fr 140px;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.8rem 0.6rem;
+  border-bottom: 1px solid rgba(217, 195, 165, 0.16);
+  transition: background 0.28s var(--ease), padding-left 0.28s var(--ease);
+}
+
+.srv-row:hover {
+  background: rgba(217, 195, 165, 0.06);
+  padding-left: 1.25rem;
+}
+
+.sr-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2.3rem;
+  line-height: 1;
+  color: #d9c3a5;
+}
+
+.sr-copy h3 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f3ece2;
+}
+
+.sr-copy p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: rgba(243, 236, 226, 0.72);
+  max-width: 50ch;
+}
+
+.sr-thumb {
+  width: 140px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #2b1d14;
+}
+
+.sr-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.6s var(--ease);
+}
+
+.srv-row:hover .sr-thumb img {
+  transform: scale(1.06);
+}
+
+/* 3. Sharp Catalogue Card Polish */
+.btq-section {
+  background: #ffffff;
+}
+
+.btq-card {
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid #ece6de;
+}
+
+.btq-row-size {
+  border-top: 0;
+  padding-top: 0.35rem;
+}
+
+.btq-add {
+  letter-spacing: 0.16em;
+  font-size: 0.64rem;
+  padding: 0.56rem 1.2rem;
+}
+
+@media (max-width: 720px) {
+  .manifesto-visual {
+    aspect-ratio: 4 / 5;
+  }
+  .manifesto-stats {
+    grid-template-columns: 1fr;
+  }
+  .manifesto-stats div {
+    border-right: 0;
+    border-bottom: 1px solid #e7dfd4;
+    padding: 1rem 0 !important;
+  }
+  .manifesto-stats div:last-child {
+    border-bottom: 0;
+  }
+  .srv-row {
+    grid-template-columns: 44px 1fr;
+    gap: 0.9rem;
+    padding: 1.4rem 0.2rem;
+  }
+  .sr-thumb {
+    grid-column: 1 / -1;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+}
