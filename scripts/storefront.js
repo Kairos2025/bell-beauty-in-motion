@@ -144,10 +144,12 @@
 
         return `
         <article class="btq-card ${isModelSoldOut ? 'is-sold-out' : ''}" style="--d:${(filtered.indexOf(p) % 3) * 70}ms;">
-          <div class="btq-media" data-open-sku="${esc(p.sku)}">
-            <img class="primary-img" src="${esc(p.catalogImage)}" alt="${esc(p.name)}" loading="lazy" />
-            ${p.hoverImage ? `<img class="hover-img" src="${esc(p.hoverImage)}" alt="" aria-hidden="true" loading="lazy" />` : ''}
-            ${tagHtml}
+          <div class="btq-media-stage">
+            <div class="btq-media" data-open-sku="${esc(p.sku)}">
+              <img class="primary-img" src="${esc(p.catalogImage)}" alt="${esc(p.name)}" loading="lazy" />
+              ${p.hoverImage ? `<img class="hover-img" src="${esc(p.hoverImage)}" alt="" aria-hidden="true" loading="lazy" />` : ''}
+              ${tagHtml}
+            </div>
           </div>
           <div class="btq-body">
             <div class="btq-row-title">
