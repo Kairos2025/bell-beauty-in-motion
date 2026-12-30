@@ -2750,3 +2750,364 @@ body.admin-body { background: var(--bg-admin); }
     background: linear-gradient(to top, rgba(42, 20, 10, 0.78) 0%, rgba(42, 20, 10, 0.24) 55%, rgba(42, 20, 10, 0) 100%);
   }
 }
+
+/* ==========================================================================
+   BELL Presentation PDF Sections (About · Vision/Mission · Services · Why Us)
+   ========================================================================== */
+
+/* Shared Scroll Reveal */
+.pres-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.72s var(--ease), transform 0.72s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+
+.pres-reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 1. Qui Sommes-Nous ? */
+.story-section {
+  position: relative;
+  background: #ffffff;
+  padding: clamp(4.2rem, 8vw, 6.6rem) 0;
+  border-bottom: 1px solid #e7dfd4;
+  overflow: hidden;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.story-media-wrap {
+  position: relative;
+}
+
+.story-img-main {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #efe8de;
+  box-shadow: 0 24px 60px rgba(74, 36, 18, 0.14);
+}
+
+.story-img-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.9s var(--ease);
+}
+
+.story-img-main:hover img { transform: scale(1.03); }
+
+.story-year-badge {
+  position: absolute;
+  right: -0.9rem;
+  bottom: 1.5rem;
+  background: #4a2412;
+  color: #f3ece2;
+  padding: 0.7rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  box-shadow: 0 12px 28px rgba(74, 36, 18, 0.28);
+}
+
+.story-year-badge span {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  color: #d9c3a5;
+}
+
+.story-year-badge strong {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.story-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.story-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.3rem, 4.4vw, 3.6rem);
+  line-height: 0.95;
+  color: #4a2412;
+}
+
+.story-lead {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: #4a2412;
+}
+
+.story-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.72;
+  color: #6b5142;
+  max-width: 44ch;
+}
+
+.story-founder {
+  margin-top: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.sf-line {
+  width: 34px;
+  height: 1.5px;
+  background: #8a5a3c;
+  flex-shrink: 0;
+}
+
+.story-founder strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.22rem;
+  color: #4a2412;
+  line-height: 1.1;
+}
+
+.story-founder div span {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a5a3c;
+}
+
+.story-vertical {
+  writing-mode: vertical-rl;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  letter-spacing: 0.22em;
+  color: rgba(74, 36, 18, 0.18);
+  user-select: none;
+}
+
+/* 2. Vision & Mission */
+.vm-section {
+  background: #faf8f4;
+  padding: clamp(4rem, 7vw, 6rem) 0;
+  border-bottom: 1px solid #e7dfd4;
+}
+
+.vm-head, .srv-head, .why-head {
+  text-align: center;
+  margin-bottom: 2.6rem;
+}
+
+.vm-title, .srv-title, .why-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+  line-height: 0.96;
+  color: #4a2412;
+}
+
+.vm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.vm-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2.4rem 2rem;
+  background: #ffffff;
+  border: 1px solid #4a2412;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.vm-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(74, 36, 18, 0.08);
+}
+
+.vm-text p {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.65;
+  color: #4a2412;
+}
+
+.vm-label-vert {
+  writing-mode: vertical-rl;
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  letter-spacing: 0.2em;
+  color: #8a5a3c;
+  padding-left: 1rem;
+  border-left: 1px solid #e7dfd4;
+}
+
+.vm-quote {
+  max-width: 680px;
+  margin: 2.6rem auto 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.18rem, 2vw, 1.45rem);
+  line-height: 1.5;
+  color: #4a2412;
+}
+
+/* 3. Nos Services */
+.srv-section {
+  background: #ffffff;
+  padding: clamp(4rem, 7vw, 6.2rem) 0;
+  border-bottom: 1px solid #e7dfd4;
+}
+
+.srv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem;
+}
+
+.srv-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.srv-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #efe8de;
+}
+
+.srv-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.75s var(--ease);
+}
+
+.srv-card:hover .srv-media img { transform: scale(1.04); }
+
+.srv-num {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.28rem 0.6rem;
+  background: rgba(255, 255, 255, 0.92);
+  color: #4a2412;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.srv-body h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4a2412;
+}
+
+.srv-body p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #6b5142;
+}
+
+/* 4. Pourquoi Nous Choisir ? */
+.why-section {
+  background: #f3ece2;
+  padding: clamp(4rem, 7vw, 6rem) 0;
+  border-bottom: 1px solid #dfd5c8;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.why-pill {
+  padding: 1.55rem 1.45rem;
+  border: 1px solid rgba(74, 36, 18, 0.26);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.62);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: transform 0.24s var(--ease), background 0.24s var(--ease), box-shadow 0.24s var(--ease);
+}
+
+.why-pill:hover {
+  transform: translateY(-4px);
+  background: #ffffff;
+  box-shadow: 0 14px 30px rgba(74, 36, 18, 0.08);
+}
+
+.why-pill span {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #8a5a3c;
+  letter-spacing: 0.1em;
+}
+
+.why-pill strong {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4a2412;
+}
+
+.why-pill small {
+  font-size: 0.78rem;
+  color: #6b5142;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pres-reveal { opacity: 1; transform: none; transition: none; }
+}
+
+@media (max-width: 960px) {
+  .story-grid { grid-template-columns: 1fr 1fr; }
+  .story-vertical { display: none; }
+  .srv-grid, .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .story-grid, .vm-grid, .srv-grid, .why-grid { grid-template-columns: 1fr; }
+  .story-year-badge { right: 0.8rem; bottom: 0.8rem; }
+  .vm-card { padding: 1.6rem 1.4rem; }
+}

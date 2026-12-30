@@ -610,7 +610,7 @@
   }
 
   function initSignatureReveal() {
-    const els = document.querySelectorAll('.sig-reveal');
+    const els = document.querySelectorAll('.sig-reveal, .pres-reveal');
     if (!els.length) return;
     if (!('IntersectionObserver' in window)) {
       els.forEach((el) => el.classList.add('in-view'));
