@@ -2,7 +2,7 @@
 (function () {
   const S = window.BellStore;
   const esc = S.escapeHtml;
-  const DEFAULT_WA = '243971854123';
+  const DEFAULT_WA = '243844430769';
 
   const state = {
     category: 'Tout',
@@ -463,9 +463,11 @@
     const item = list[currentLbIndex];
     const lbImg = document.getElementById('lightbox-img');
     const lbCap = document.getElementById('lb-caption');
+    const lbBio = document.getElementById('lb-bio');
     const lbCount = document.getElementById('lb-counter');
     if (lbImg) { lbImg.src = item.src; lbImg.alt = item.caption; }
     if (lbCap) lbCap.textContent = item.caption;
+    if (lbBio) lbBio.textContent = item.bio || '';
     if (lbCount) lbCount.textContent = `${String(currentLbIndex + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
   }
 
@@ -487,10 +489,12 @@
 
     const idxEl = document.getElementById('runway-index');
     const capEl = document.getElementById('runway-caption');
+    const bioEl = document.getElementById('runway-bio');
     const cntEl = document.getElementById('runway-count');
     const fillEl = document.getElementById('runway-progress-fill');
     if (idxEl) idxEl.textContent = String(currentLbIndex + 1).padStart(2, '0');
     if (capEl) capEl.textContent = item.caption;
+    if (bioEl) bioEl.textContent = item.bio || '';
     if (cntEl) cntEl.textContent = `LOOK ${String(currentLbIndex + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
     if (fillEl) fillEl.style.width = `${((currentLbIndex + 1) / list.length) * 100}%`;
 

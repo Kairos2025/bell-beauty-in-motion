@@ -20,7 +20,7 @@
           <h1 style="margin:0 0 0.85rem;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:2.2rem;line-height:1.05;">${title}</h1>
           <p style="margin:0 0 1.6rem;font-size:0.88rem;line-height:1.6;color:#6b4b38;">${desc}</p>
           <div style="display:flex;flex-direction:column;gap:0.7rem;">
-            <a href="https://wa.me/243971854123?text=${encodeURIComponent('Bonjour BELL ! Pouvez-vous m’envoyer un nouveau lien d’accès privé ?')}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:#4a2412;color:#f3ece2;font-size:0.74rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;">
+            <a href="https://wa.me/243844430769?text=${encodeURIComponent('Bonjour BELL ! Pouvez-vous m’envoyer un nouveau lien d’accès privé ?')}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:#4a2412;color:#f3ece2;font-size:0.74rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;">
               Demander un nouveau lien
             </a>
             <a href="https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr" target="_blank" rel="noopener" style="font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6b4b38;text-decoration:underline;text-underline-offset:4px;">

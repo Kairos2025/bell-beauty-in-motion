@@ -2,7 +2,7 @@
 (function () {
   const KEYS = {
     inventory: 'bell_inventory_v1',
-    settings: 'bell_settings_v2',
+    settings: 'bell_settings_v3',
     bag: 'bell_bag_v1'
   };
 

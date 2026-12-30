@@ -3111,3 +3111,89 @@ body.admin-body { background: var(--bg-admin); }
   .story-year-badge { right: 0.8rem; bottom: 0.8rem; }
   .vm-card { padding: 1.6rem 1.4rem; }
 }
+
+/* ==========================================================================
+   Alo Yoga-Inspired Tall Full-Bleed Photo Proportions & Photo Bios
+   ========================================================================== */
+.alo-hero {
+  height: min(88vh, 840px);
+  min-height: 580px;
+}
+
+.alo-hero .fb-hero-img {
+  object-position: center 14%;
+}
+
+.alo-frame {
+  aspect-ratio: 4 / 5 !important;
+  border-radius: 0 !important;
+}
+
+.alo-card-media {
+  aspect-ratio: 3 / 4 !important;
+  border-radius: 0 !important;
+}
+
+.alo-grid {
+  gap: 2.8rem 1rem !important;
+}
+
+.alo-grid .btq-media {
+  aspect-ratio: 3 / 4 !important;
+  border-radius: 0 !important;
+}
+
+.alo-spotlight {
+  aspect-ratio: 4 / 5 !important;
+  max-height: 680px;
+  border-radius: 0 !important;
+}
+
+.story-bio {
+  margin: 0;
+  padding-left: 0.9rem;
+  border-left: 2px solid #d9c3a5;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #7d6251;
+}
+
+.runway-bio {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: rgba(243, 236, 226, 0.86);
+  max-width: 42ch;
+}
+
+.lb-modal-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-right: 1rem;
+}
+
+.lb-bio-text {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: rgba(243, 236, 226, 0.78);
+}
+
+@media (max-width: 860px) {
+  .alo-hero {
+    height: 78vh;
+    min-height: 520px;
+  }
+  .alo-spotlight {
+    max-height: 520px;
+  }
+}
+
+@media (max-width: 640px) {
+  .alo-grid {
+    gap: 2rem 0.6rem !important;
+  }
+}

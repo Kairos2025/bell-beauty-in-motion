@@ -3,11 +3,11 @@
  */
 window.BELL_DEFAULT_SETTINGS = {
   currency: '$',
-  whatsapp: '+243 971 854 123',
+  whatsapp: '+243 844 430 769',
   instagram: 'https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr',
-  announcement: 'Beauty in Motion · Livraison personnalisée en RDC · WhatsApp +243 971 854 123',
+  announcement: 'Beauty in Motion · Livraison personnalisée à Lubumbashi · WhatsApp +243 844 430 769',
   adminPin: '2026',
-  lastUpdated: '2026-12-27T21:00:00Z'
+  lastUpdated: '2026-12-30T21:55:00Z'
 };
 
 window.BELL_SIZES = ['S', 'M', 'L', 'XL'];
@@ -137,20 +137,80 @@ window.BELL_SEED_INVENTORY = [
   }
 ];
 
-/* Toutes les 14 photos studio officielles BELL */
+/* Toutes les 14 photos studio officielles BELL avec bio éditoriale */
 window.BELL_LOOKBOOK = [
-  { src: 'assets/campaign/group-earth-tones.jpg', caption: 'Édition Terre & Crème', wide: true },
-  { src: 'assets/campaign/sky-zip-flatlay-smile.jpg', caption: 'Beauty in Motion · Bleu Ciel' },
-  { src: 'assets/campaign/cream-seam-mat.jpg', caption: 'Combinaison Crème Coutures' },
-  { src: 'assets/campaign/trio-shorts-sets.jpg', caption: 'Trio Shorts · Noir, Rose & Cacao', wide: true },
-  { src: 'assets/campaign/blush-tank-bag.jpg', caption: 'Pause Café · Rose Poudré' },
-  { src: 'assets/campaign/navy-sleeveless-shorts.jpg', caption: 'Short Zippé Bleu Marine' },
-  { src: 'assets/campaign/group-tank-sets.jpg', caption: 'La Squad BELL', wide: true },
-  { src: 'assets/campaign/pink-logo-closeup.jpg', caption: 'Détail Logo BELL' },
-  { src: 'assets/campaign/cream-zip-detail.jpg', caption: 'Profil Zippé Crème' },
-  { src: 'assets/campaign/black-zip-ball-wide.jpg', caption: 'Évasé Noir · Studio', wide: true },
-  { src: 'assets/campaign/black-zip-ball-side.jpg', caption: 'Profil Zippé Noir' },
-  { src: 'assets/campaign/cream-short-ball.jpg', caption: 'Combi-short Crème' },
-  { src: 'assets/campaign/sky-zip-flatlay-1.jpg', caption: 'Rituel Studio · Bleu Ciel' },
-  { src: 'assets/campaign/black-logo-closeup.jpg', caption: 'Finition Noire BELL' }
+  {
+    src: 'assets/campaign/group-earth-tones.jpg',
+    caption: 'Édition Terre & Crème',
+    bio: 'Une palette neutre inspirée de la terre et de la lumière studio : nos ensembles zippés pensés pour sculpter chaque silhouette en douceur.',
+    wide: true
+  },
+  {
+    src: 'assets/campaign/sky-zip-flatlay-smile.jpg',
+    caption: 'Beauty in Motion · Bleu Ciel',
+    bio: 'Fraîcheur, légèreté et confiance après l’entraînement. Le zip sculptant bleu ciel s’invite jusque dans vos rituels beauté du quotidien.'
+  },
+  {
+    src: 'assets/campaign/cream-seam-mat.jpg',
+    caption: 'Combinaison Crème Coutures',
+    bio: 'Des lignes architecturales contrastées qui suivent naturellement la posture — idéale pour le Pilates, le yoga et les étirements profonds.'
+  },
+  {
+    src: 'assets/campaign/trio-shorts-sets.jpg',
+    caption: 'Trio Shorts · Noir, Rose & Cacao',
+    bio: 'Trois caractères, une même coupe gainante. Noir intemporel, rose assumé et cacao chaleureux : l’énergie collective de Bell Boutique.',
+    wide: true
+  },
+  {
+    src: 'assets/campaign/blush-tank-bag.jpg',
+    caption: 'Pause Café · Rose Poudré',
+    bio: 'La transition parfaite du tapis de studio vers la ville. Une allure douce et soignée signée Beauty in Motion.'
+  },
+  {
+    src: 'assets/campaign/navy-sleeveless-shorts.jpg',
+    caption: 'Short Zippé Bleu Marine',
+    bio: 'Liberté totale des épaules et maintien taille haute pour les séances intenses où confort et style avancent ensemble.'
+  },
+  {
+    src: 'assets/campaign/group-tank-sets.jpg',
+    caption: 'La Squad BELL — Photo Officielle',
+    bio: 'Sept femmes, sept teintes, une même assurance. Née à Lubumbashi en 2024, Bell Boutique célèbre la diversité et la force féminine au quotidien.',
+    wide: true
+  },
+  {
+    src: 'assets/campaign/pink-logo-closeup.jpg',
+    caption: 'Détail Logo BELL',
+    bio: 'Une signature minimaliste imprimée avec précision sur une maille stretch haute densité, conçue pour garder sa tenue lavage après lavage.'
+  },
+  {
+    src: 'assets/campaign/cream-zip-detail.jpg',
+    caption: 'Profil Zippé Crème',
+    bio: 'Coupe ajustée au millimètre et fermeture invisible : la sobriété luxueuse d’une pièce seconde peau qui sublime la silhouette.'
+  },
+  {
+    src: 'assets/campaign/black-zip-ball-wide.jpg',
+    caption: 'Évasé Noir · Studio',
+    bio: 'Notre incontournable ensemble noir évasé — élégant, allongeant et respirant, pensé pour passer du studio à la rue sans effort.',
+    wide: true
+  },
+  {
+    src: 'assets/campaign/black-zip-ball-side.jpg',
+    caption: 'Profil Zippé Noir',
+    bio: 'Maintien sculptant, douceur mate et liberté de mouvement : la précision d’un classique moderne Bell Boutique.'
+  },
+  {
+    src: 'assets/campaign/cream-short-ball.jpg',
+    caption: 'Combi-short Crème',
+    bio: 'Une pièce unique légère et flatteuse pour les entraînements d’été comme pour les journées actives à Lubumbashi.'
+  },
+  {
+    src: 'assets/campaign/sky-zip-flatlay-1.jpg',
+    caption: 'Rituel Studio · Bleu Ciel',
+    bio: 'Parce que le sport est aussi un moment pour soi : élégance, sérénité et éclat dans chaque détail de votre routine.'
+  },
+  {
+    src: 'assets/campaign/black-logo-closeup.jpg',
+    caption: 'Finition Noire BELL',
+    bio: 'Coutures propres, tissu opaque haute élasticité et marquage contrasté — l’exigence de qualité qui définit chaque pièce BELL.'
+  }
 ];
