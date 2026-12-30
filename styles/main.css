@@ -3691,3 +3691,361 @@ html, body {
     padding: 0.65rem 1.35rem;
   }
 }
+
+/* ==========================================================================
+   Alive Editorial Upgrade (Unique Photo Per Section — Zero Duplicates)
+   ========================================================================== */
+
+/* Manifesto Split Layout */
+.manifesto-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.manifesto-stats-inline {
+  margin-top: 2rem;
+  padding-top: 1.35rem;
+  border-top: 2px solid #141110;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.manifesto-stats-inline strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1;
+  color: #4a2412;
+}
+
+.manifesto-stats-inline span {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a5a3c;
+}
+
+.manifesto-visual-tall {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #efe8de;
+  box-shadow: 0 28px 66px rgba(74, 36, 18, 0.16);
+}
+
+.manifesto-visual-tall img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  transition: transform 0.9s var(--ease);
+}
+
+.manifesto-visual-tall:hover img {
+  transform: scale(1.035);
+}
+
+/* Vision & Mission — Living Photo Cards */
+.vm-alive-section {
+  background: #faf8f4;
+  padding: clamp(4.2rem, 7.5vw, 6.4rem) 0;
+  border-bottom: 1px solid #e7dfd4;
+}
+
+.vm-alive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.vm-photo-card {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #241710;
+  display: flex;
+  align-items: flex-end;
+}
+
+.vm-photo-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.9s var(--ease);
+}
+
+.vm-photo-card:hover img {
+  transform: scale(1.045);
+}
+
+.vm-photo-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(27, 17, 11, 0.86) 0%, rgba(27, 17, 11, 0.28) 52%, rgba(27, 17, 11, 0.05) 100%);
+}
+
+.vm-photo-content {
+  position: relative;
+  z-index: 2;
+  padding: clamp(1.6rem, 3.2vw, 2.4rem);
+  color: #f3ece2;
+}
+
+.vm-chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1b110b;
+  background: #d9c3a5;
+  padding: 0.3rem 0.72rem;
+  margin-bottom: 0.9rem;
+}
+
+.vm-photo-content p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  line-height: 1.32;
+  color: #ffffff;
+}
+
+/* Nos Services — High-Fashion Runway Cards */
+.srv-fashion {
+  background: #1b110b;
+  color: #f3ece2;
+  padding: clamp(4.2rem, 8vw, 6.6rem) 0;
+  border-bottom: 1px solid rgba(217, 195, 165, 0.16);
+}
+
+.srv-fashion-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.6rem;
+}
+
+.srv-fashion-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  align-items: end;
+}
+
+.srv-look {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #2b1d14;
+  display: flex;
+  align-items: flex-end;
+}
+
+.srv-look.tall {
+  aspect-ratio: 3 / 4.4;
+}
+
+.srv-look img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.85s var(--ease);
+}
+
+.srv-look:hover img {
+  transform: scale(1.06);
+}
+
+.srv-look-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(18, 12, 8, 0.9) 0%, rgba(18, 12, 8, 0.3) 55%, transparent 100%);
+}
+
+.srv-look-meta {
+  position: relative;
+  z-index: 2;
+  padding: 1.5rem 1.35rem;
+  color: #f3ece2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.srv-look-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2rem;
+  line-height: 0.9;
+  color: #d9c3a5;
+}
+
+.srv-look-meta h3 {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.srv-look-meta p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: rgba(243, 236, 226, 0.82);
+}
+
+.srv-look-cta {
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d9c3a5;
+}
+
+/* Pourquoi Nous Choisir ? — Visual Editorial Tiles */
+.why-alive {
+  background: #f3ece2;
+  padding: clamp(4.2rem, 7.5vw, 6.2rem) 0;
+  border-bottom: 1px solid #dfd5c8;
+}
+
+.why-alive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.why-photo-tile {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #241710;
+  display: flex;
+  align-items: flex-end;
+}
+
+.why-photo-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.8s var(--ease);
+}
+
+.why-photo-tile:hover img {
+  transform: scale(1.05);
+}
+
+.why-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 13, 9, 0.86) 0%, rgba(20, 13, 9, 0.24) 55%, transparent 100%);
+}
+
+.why-content {
+  position: relative;
+  z-index: 2;
+  padding: 1.35rem 1.25rem;
+  color: #f3ece2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.why-content span,
+.why-accent-tile span {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #d9c3a5;
+}
+
+.why-content strong,
+.why-accent-tile strong {
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.why-content small,
+.why-accent-tile small {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  opacity: 0.86;
+}
+
+.why-accent-tile {
+  padding: 2rem 1.6rem;
+  background: #4a2412;
+  color: #f3ece2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  min-height: 220px;
+}
+
+.why-accent-tile.sand {
+  background: #d9c3a5;
+  color: #1b110b;
+}
+
+.why-accent-tile.sand span {
+  color: #4a2412;
+}
+
+@media (max-width: 900px) {
+  .manifesto-layout {
+    grid-template-columns: 1fr;
+  }
+  .srv-fashion-grid,
+  .why-alive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .srv-look.tall {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+@media (max-width: 640px) {
+  .vm-alive-grid,
+  .srv-fashion-grid,
+  .why-alive-grid {
+    grid-template-columns: 1fr;
+  }
+  .vm-photo-card,
+  .srv-look,
+  .why-photo-tile {
+    aspect-ratio: 4 / 5;
+  }
+  .manifesto-stats-inline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+}
