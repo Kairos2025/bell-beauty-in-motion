@@ -1,7 +1,7 @@
 /* Shared localStorage state & stock utility functions for BELL storefront and Chief Admin */
 (function () {
   const KEYS = {
-    inventory: 'bell_inventory_v1',
+    inventory: 'bell_inventory_v2',
     settings: 'bell_settings_v3',
     bag: 'bell_bag_v1'
   };

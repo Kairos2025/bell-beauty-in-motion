@@ -20,7 +20,7 @@ window.BELL_SEED_INVENTORY = [
     technology: 'Maille Sans Couture',
     price: 45,
     description: 'Veste zippée col montant associée à un cycliste gainant en maille seconde peau respirante.',
-    catalogImage: 'assets/catalog/tz5112-10.jpeg',
+    catalogImage: 'assets/catalog/tz5112-10.jpeg?v=20261231',
     hoverImage: 'assets/campaign/trio-shorts-sets.jpg',
     colors: [
       { id: 'bleu-clair', name: 'Bleu clair', hex: '#4EB6EE', sizes: { S: 1, M: 1, L: 1, XL: 0 } },
@@ -37,7 +37,7 @@ window.BELL_SEED_INVENTORY = [
     technology: 'Coutures Gainantes',
     price: 48,
     description: 'Haut dos nu ultra-doux et legging capri taille haute pensés pour le Pilates, le yoga et vos journées actives.',
-    catalogImage: 'assets/catalog/tz5529.jpeg',
+    catalogImage: 'assets/catalog/tz5529.jpeg?v=20261231',
     hoverImage: 'assets/campaign/group-tank-sets.jpg',
     colors: [
       { id: 'noir', name: 'Noir', hex: '#171717', sizes: { S: 1, M: 1, L: 1, XL: 0 } },
@@ -55,7 +55,7 @@ window.BELL_SEED_INVENTORY = [
     technology: 'Maille Sans Couture',
     price: 52,
     description: 'Veste zippée ajustée et pantalon évasé qui allonge la silhouette — notre signature du studio au café.',
-    catalogImage: 'assets/catalog/tz5112-9.jpeg',
+    catalogImage: 'assets/catalog/tz5112-9.jpeg?v=20261231',
     hoverImage: 'assets/campaign/black-zip-ball-side.jpg',
     colors: [
       { id: 'bleu-clair', name: 'Bleu clair', hex: '#49B4EC', sizes: { S: 1, M: 1, L: 1, XL: 0 } },
@@ -72,7 +72,7 @@ window.BELL_SEED_INVENTORY = [
     technology: 'Maille Structurée',
     price: 55,
     description: 'Robe tennis épurée avec liseré contrasté et fente latérale fluide pour bouger avec élégance.',
-    catalogImage: 'assets/catalog/flt2134-1.jpeg',
+    catalogImage: 'assets/catalog/flt2134-1.jpeg?v=20261231',
     hoverImage: 'assets/campaign/cream-short-ball.jpg',
     colors: [
       { id: 'noir', name: 'Noir', hex: '#161616', sizes: { S: 1, M: 1, L: 1, XL: 0 } },
@@ -89,7 +89,7 @@ window.BELL_SEED_INVENTORY = [
     technology: 'Coutures Gainantes',
     price: 54,
     description: 'Top dos nu sculptant et pantalon fluide taille haute pour vos séances d’étirements et sorties chic.',
-    catalogImage: 'assets/catalog/tz5529-19.jpeg',
+    catalogImage: 'assets/catalog/tz5529-19.jpeg?v=20261231',
     hoverImage: 'assets/campaign/blush-tank-bag.jpg',
     colors: [
       { id: 'noir', name: 'Noir', hex: '#161616', sizes: { S: 1, M: 1, L: 1, XL: 0 } },
@@ -107,7 +107,7 @@ window.BELL_SEED_INVENTORY = [
     technology: 'Coutures Gainantes',
     price: 49,
     description: 'Crop top col bateau manches mi-longues et legging capri sculptant à l’allure minimaliste.',
-    catalogImage: 'assets/catalog/tz8793-12.jpeg',
+    catalogImage: 'assets/catalog/tz8793-12.jpeg?v=20261231',
     hoverImage: 'assets/campaign/cream-seam-mat.jpg',
     colors: [
       { id: 'vert-olive', name: 'Vert olive', hex: '#636B53', sizes: { S: 1, M: 1, L: 1, XL: 0 } },
@@ -125,7 +125,7 @@ window.BELL_SEED_INVENTORY = [
     technology: 'Coutures Gainantes',
     price: 54,
     description: 'Débardeur dos nageur associé à un pantalon large taille rabattue ultra-confortable.',
-    catalogImage: 'assets/catalog/tz5558.jpeg',
+    catalogImage: 'assets/catalog/tz5558.jpeg?v=20261231',
     hoverImage: 'assets/campaign/pink-logo-closeup.jpg',
     colors: [
       { id: 'noir', name: 'Noir', hex: '#161616', sizes: { S: 1, M: 1, L: 1, XL: 0 } },
