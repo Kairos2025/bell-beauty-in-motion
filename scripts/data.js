@@ -158,7 +158,7 @@ window.BELL_LOOKBOOK = [
   {
     src: 'assets/campaign/trio-shorts-sets.jpg',
     caption: 'Trio Shorts · Noir, Rose & Cacao',
-    bio: 'Trois caractères, une même coupe gainante. Noir intemporel, rose assumé et cacao chaleureux : l’énergie collective de Bell Boutique.',
+    bio: 'Trois caractères, une même coupe gainante. Noir intemporel, rose assumé et cacao chaleureux : l’énergie collective de Bell RDC.',
     wide: true
   },
   {
@@ -174,7 +174,7 @@ window.BELL_LOOKBOOK = [
   {
     src: 'assets/campaign/group-tank-sets.jpg',
     caption: 'La Squad BELL — Photo Officielle',
-    bio: 'Sept femmes, sept teintes, une même assurance. Née à Lubumbashi en 2024, Bell Boutique célèbre la diversité et la force féminine au quotidien.',
+    bio: 'Sept femmes, sept teintes, une même assurance. Née à Lubumbashi en 2024, Bell RDC célèbre la diversité et la force féminine au quotidien.',
     wide: true
   },
   {
@@ -196,7 +196,7 @@ window.BELL_LOOKBOOK = [
   {
     src: 'assets/campaign/black-zip-ball-side.jpg',
     caption: 'Profil Zippé Noir',
-    bio: 'Maintien sculptant, douceur mate et liberté de mouvement : la précision d’un classique moderne Bell Boutique.'
+    bio: 'Maintien sculptant, douceur mate et liberté de mouvement : la précision d’un classique moderne Bell RDC.'
   },
   {
     src: 'assets/campaign/cream-short-ball.jpg',
