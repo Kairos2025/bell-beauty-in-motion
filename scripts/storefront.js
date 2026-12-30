@@ -143,7 +143,7 @@
         }).join('');
 
         return `
-        <article class="btq-card ${isModelSoldOut ? 'is-sold-out' : ''}">
+        <article class="btq-card ${isModelSoldOut ? 'is-sold-out' : ''}" style="--d:${(filtered.indexOf(p) % 3) * 70}ms;">
           <div class="btq-media" data-open-sku="${esc(p.sku)}">
             <img class="primary-img" src="${esc(p.catalogImage)}" alt="${esc(p.name)}" loading="lazy" />
             ${p.hoverImage ? `<img class="hover-img" src="${esc(p.hoverImage)}" alt="" aria-hidden="true" loading="lazy" />` : ''}
@@ -199,6 +199,24 @@
     grid.querySelectorAll('[data-open-sku]').forEach((el) => {
       el.addEventListener('click', () => openModal(el.dataset.openSku));
     });
+
+    const cards = grid.querySelectorAll('.btq-card');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      cards.forEach((c) => io.observe(c));
+    } else {
+      cards.forEach((c) => c.classList.add('in-view'));
+    }
   }
 
   function openModal(sku) {

@@ -3197,3 +3197,165 @@ body.admin-body { background: var(--bg-admin); }
     gap: 2rem 0.6rem !important;
   }
 }
+
+/* ==========================================================================
+   Phone-First Responsiveness, Native-App Animations & Touch Feedback
+   ========================================================================== */
+html, body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Native-App Drawer & Modal Slide Animations */
+@keyframes bellFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes bellSlideFromLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes bellSlideFromRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes bellSheetUp {
+  from { transform: translateY(36px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.mobile-nav-backdrop.open { animation: bellFadeIn 0.22s var(--ease); }
+.mobile-nav-backdrop.open .mobile-nav-drawer { animation: bellSlideFromLeft 0.3s var(--ease); }
+
+.drawer-backdrop.open { animation: bellFadeIn 0.22s var(--ease); }
+.drawer-backdrop.open .drawer { animation: bellSlideFromRight 0.32s var(--ease); }
+
+.backdrop.open { animation: bellFadeIn 0.22s var(--ease); }
+.backdrop.open .modal-card,
+.backdrop.open .confirm-card { animation: bellSheetUp 0.28s var(--ease); }
+
+/* Staggered Boutique Card Reveal */
+.btq-card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.62s var(--ease), transform 0.62s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+
+.btq-card.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tactile Press Feedback for Mobile Touch */
+.btn-fb:active,
+.btq-add:active,
+.runway-btn:active,
+.fb-tab:active,
+.btq-size:active,
+.btq-swatch:active,
+.floating-bag-bar:active {
+  transform: scale(0.96);
+  transition-duration: 90ms;
+}
+
+@media (max-width: 640px) {
+  .fb-nav {
+    height: 56px;
+  }
+  .fb-logo {
+    height: 25px;
+  }
+  .alo-hero {
+    height: 76dvh;
+    min-height: 480px;
+  }
+  .fb-hero-content {
+    padding: 1.8rem 1.15rem 2.2rem;
+  }
+  .fb-hero-title {
+    font-size: clamp(2.35rem, 11vw, 3.1rem);
+  }
+  .fb-hero-sub {
+    font-size: 0.84rem;
+    margin-bottom: 1.25rem;
+  }
+  .fb-hero-actions .btn-fb {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 0.78rem 1rem;
+  }
+  /* Native bottom-sheet feel for quick-view modal on phones */
+  .backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal-card {
+    max-height: 92dvh;
+    border-radius: 16px 16px 0 0;
+    animation: bellSheetUp 0.3s var(--ease);
+  }
+  .modal-media {
+    min-height: 260px;
+    max-height: 360px;
+  }
+  .modal-body {
+    padding: 1.25rem 1.15rem max(1.4rem, env(safe-area-inset-bottom));
+  }
+  .drawer-foot {
+    padding-bottom: max(1.2rem, env(safe-area-inset-bottom));
+  }
+  .fb-footer {
+    padding-bottom: max(5rem, calc(env(safe-area-inset-bottom) + 4rem));
+  }
+  .btq-add {
+    min-height: 40px;
+  }
+  .btq-size {
+    min-width: 28px;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .runway-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .runway-btn {
+    min-height: 44px;
+    text-align: center;
+    padding: 0.75rem 0.6rem;
+  }
+  .btq-meta-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .btq-selects {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .btq-selects .fb-select {
+    flex: 1;
+    min-height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btq-card,
+  .mobile-nav-backdrop.open,
+  .mobile-nav-drawer,
+  .drawer-backdrop.open,
+  .drawer,
+  .backdrop.open,
+  .modal-card,
+  .confirm-card {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
