@@ -24,7 +24,7 @@
               Demander un nouveau lien
             </a>
             <a href="https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr" target="_blank" rel="noopener" style="font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6b4b38;text-decoration:underline;text-underline-offset:4px;">
-              @bell_drc sur Instagram
+              @bell_rdc sur Instagram
             </a>
           </div>
         </div>
