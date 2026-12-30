@@ -5,7 +5,7 @@ window.BELL_DEFAULT_SETTINGS = {
   currency: '$',
   whatsapp: '+243 844 430 769',
   instagram: 'https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr',
-  announcement: 'Beauty in Motion · Livraison personnalisée à Lubumbashi · WhatsApp +243 844 430 769',
+  announcement: 'Beauty in Motion · Livraison personnalisée en RDC · WhatsApp +243 844 430 769',
   adminPin: '2026',
   lastUpdated: '2026-12-30T21:55:00Z'
 };
@@ -174,7 +174,7 @@ window.BELL_LOOKBOOK = [
   {
     src: 'assets/campaign/group-tank-sets.jpg',
     caption: 'La Squad BELL — Photo Officielle',
-    bio: 'Sept femmes, sept teintes, une même assurance. Née à Lubumbashi en 2024, Bell RDC célèbre la diversité et la force féminine au quotidien.',
+    bio: 'Sept femmes, sept teintes, une même assurance. Née en 2023, Bell RDC célèbre la diversité et la force féminine au quotidien.',
     wide: true
   },
   {
@@ -201,7 +201,7 @@ window.BELL_LOOKBOOK = [
   {
     src: 'assets/campaign/cream-short-ball.jpg',
     caption: 'Combi-short Crème',
-    bio: 'Une pièce unique légère et flatteuse pour les entraînements d’été comme pour les journées actives à Lubumbashi.'
+    bio: 'Une pièce unique légère et flatteuse pour les entraînements d’été comme pour les journées actives en RDC.'
   },
   {
     src: 'assets/campaign/sky-zip-flatlay-1.jpg',

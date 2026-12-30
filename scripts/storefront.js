@@ -654,13 +654,16 @@
     els.forEach((el) => io.observe(el));
   }
 
-  // Always start from the very top when opening the boutique without a section hash
+  // Always start from the hero at the very top whenever opened or refreshed
   if ('scrollRestoration' in history) {
     history.scrollRestoration = 'manual';
   }
-  if (!window.location.hash || window.location.hash === '#top') {
-    window.scrollTo(0, 0);
+  window.scrollTo(0, 0);
+  if (window.location.hash) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
   }
+  window.addEventListener('load', () => window.scrollTo(0, 0));
+  window.addEventListener('beforeunload', () => window.scrollTo(0, 0));
 
   initDeliveryDateDefault();
   renderCategories();
