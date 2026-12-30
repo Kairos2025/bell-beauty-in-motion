@@ -654,6 +654,14 @@
     els.forEach((el) => io.observe(el));
   }
 
+  // Always start from the very top when opening the boutique without a section hash
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  if (!window.location.hash || window.location.hash === '#top') {
+    window.scrollTo(0, 0);
+  }
+
   initDeliveryDateDefault();
   renderCategories();
   renderProducts();

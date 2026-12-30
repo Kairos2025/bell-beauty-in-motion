@@ -4049,3 +4049,124 @@ html, body {
     gap: 0.5rem;
   }
 }
+
+/* ==========================================================================
+   Responsive Mobile Polish for Admin Portal (admin.html)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .admin-body .nav-inner {
+    height: 58px;
+    gap: 0.5rem;
+  }
+  .admin-body .brand-logo-img {
+    height: 26px;
+  }
+  .admin-body .btn-nav-admin,
+  .admin-body #admin-logout-btn {
+    padding: 0.42rem 0.68rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .admin-shell {
+    padding: 1.25rem 0 3rem;
+  }
+  .admin-topbar h1 {
+    font-size: 1.45rem;
+  }
+  .admin-actions-bar {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .admin-actions-bar .btn-sm,
+  .admin-actions-bar .btn-primary {
+    width: 100%;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .admin-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.6rem;
+  }
+  .kpi-card {
+    padding: 0.9rem 0.85rem;
+  }
+  .kpi-card .k-val {
+    font-size: 1.65rem;
+  }
+  .settings-panel {
+    grid-template-columns: 1fr !important;
+    padding: 1rem;
+  }
+  .settings-panel .btn-primary {
+    width: 100%;
+    height: 44px !important;
+  }
+  .admin-model-head {
+    grid-template-columns: 58px 1fr;
+    gap: 0.75rem;
+    padding: 0.85rem;
+  }
+  .admin-model-head > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .admin-model-head [data-zero-model] {
+    width: 100%;
+    min-height: 38px;
+  }
+  .admin-model-thumb {
+    width: 58px;
+    height: 76px;
+  }
+  .admin-meta-inputs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .admin-meta-inputs .input-field {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .admin-table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+  .admin-table {
+    min-width: 620px;
+  }
+  .admin-table th:first-child,
+  .admin-table td:first-child {
+    position: sticky;
+    left: 0;
+    background: #ffffff;
+    z-index: 2;
+    box-shadow: 2px 0 6px rgba(0, 0, 0, 0.04);
+  }
+  .admin-table .stepper button {
+    width: 34px;
+    height: 34px;
+  }
+  .admin-table .stepper input {
+    width: 36px;
+    height: 34px;
+  }
+  .filter-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #admin-search {
+    width: 100%;
+    min-width: 0 !important;
+  }
+  .chip-group {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+  }
+  .chip-group::-webkit-scrollbar { display: none; }
+  .chip { white-space: nowrap; flex-shrink: 0; }
+}
