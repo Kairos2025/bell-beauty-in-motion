@@ -1,0 +1,30 @@
+# BELL — Beauty in Motion (Bell RDC)
+
+> Bell RDC est une marque d’activewear féminin née en République démocratique du Congo (RDC) en 2023, créée par Nyota Kamu Blandine. Des tenues de sport sculptantes, respirantes et opaques en séries limitées du S au XL.
+
+## Site officiel
+- Boutique en ligne : https://bell-beauty-in-motion.vercel.app/
+- Langue : Français (`fr`)
+- Devise : Dollar américain (`USD`, `$`)
+- Tailles proposées : `S`, `M`, `L`, `XL`
+
+## Catalogue (7 modèles en série limitée)
+1. **Ensemble Short Zippé Sculptant** (`TZ5112-10`) — **$45 USD** — Catégorie : Ensembles Zippés. Veste zippée col montant + cycliste gainant en maille seconde peau respirante. Coloris : Bleu clair, Bleu marine, Rouge, Noir, Marron.
+2. **Ensemble Dos Nu & Capri** (`TZ5529`) — **$48 USD** — Catégorie : Capri & Dos Nu. Haut dos nu ultra-doux + legging capri taille haute pour Pilates, yoga et journées actives. Coloris : Noir, Taupe / mauve, Marron, Bleu marine, Beige / crème, Vert olive.
+3. **Ensemble Zippé Évasé** (`TZ5112-9`) — **$52 USD** — Catégorie : Ensembles Zippés. Veste zippée ajustée + pantalon évasé qui allonge la silhouette. Coloris : Bleu clair, Bleu marine, Rouge, Noir, Marron.
+4. **Robe Tennis Contrastée** (`FLT2134-1`) — **$55 USD** — Catégorie : Robe Tennis. Robe tennis épurée avec liseré contrasté et fente latérale fluide. Coloris : Noir, Blanc, Bleu clair, Bleu marine, Beige.
+5. **Ensemble Dos Nu Pantalon Large** (`TZ5529-19`) — **$54 USD** — Catégorie : Pantalon Large. Top dos nu sculptant + pantalon fluide taille haute. Coloris : Noir, Beige, Bleu clair, Rose, Bleu / gris foncé, Jaune.
+6. **Ensemble Col Bateau & Capri** (`TZ8793-12`) — **$49 USD** — Catégorie : Capri & Dos Nu. Crop top col bateau manches mi-longues + legging capri sculptant. Coloris : Vert olive, Rose clair, Marron, Noir, Bleu marine, Beige / crème.
+7. **Ensemble Taille Rabattue Large** (`TZ5558`) — **$54 USD** — Catégorie : Pantalon Large. Débardeur dos nageur + pantalon large taille rabattue. Coloris : Noir, Bordeaux, Bleu clair, Rose clair, Bleu marine.
+
+## Comment commander
+Les clientes sélectionnent leur modèle, teinte et taille directement sur https://bell-beauty-in-motion.vercel.app/#collection, ajoutent leurs articles au panier, renseignent leur adresse, date et créneau de livraison souhaité, puis confirment la commande sur WhatsApp.
+
+## Contact officiel
+- WhatsApp : +243 844 430 769 (https://wa.me/243844430769)
+- Instagram : @bell_rdc (https://www.instagram.com/bell_drc?fqnt=bGFxM2Eyc3huZjc3&utm_source=qr)
+- TikTok : @bell_boutique (https://www.tiktok.com/@bell_boutique)
+
+## Crédits
+- Fondatrice : Nyota Kamu Blandine (Est. 2023, RDC)
+- Site web construit par David Mbula

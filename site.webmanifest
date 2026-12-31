@@ -1,0 +1,23 @@
+{
+  "name": "BELL — Beauty in Motion",
+  "short_name": "Bell RDC",
+  "description": "Activewear féminin né en RDC en 2023. Séries limitées S à XL.",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3ECE2",
+  "theme_color": "#4A2412",
+  "icons": [
+    {
+      "src": "/assets/brand/03_website/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/assets/brand/03_website/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

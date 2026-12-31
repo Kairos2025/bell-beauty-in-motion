@@ -8,6 +8,13 @@ function sendJson(res, statusCode, payload) {
   res.end(JSON.stringify(payload));
 }
 
+const BOT_UA_PATTERN = /bot|crawler|spider|preview|whatsapp|facebookexternalhit|facebot|instagram|telegram|twitterbot|slackbot|linkedinbot|discordbot|applebot/i;
+
+function isPreviewBot(req) {
+  const ua = String(req.headers['user-agent'] || '');
+  return BOT_UA_PATTERN.test(ua);
+}
+
 function getBaseUrl(req) {
   const proto = req.headers['x-forwarded-proto'] || 'https';
   const host = req.headers['x-forwarded-host'] || req.headers.host || 'bell-beauty-in-motion.vercel.app';
@@ -53,6 +60,14 @@ module.exports = async function handler(req, res) {
       if (!token) {
         return sendJson(res, 200, {
           status: 'ready',
+          persistent: isPersistent()
+        });
+      }
+
+      if (isPreviewBot(req)) {
+        return sendJson(res, 200, {
+          valid: true,
+          preview: true,
           persistent: isPersistent()
         });
       }

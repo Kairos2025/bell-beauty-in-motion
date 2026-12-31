@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://bell-beauty-in-motion.vercel.app/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://bell-beauty-in-motion.vercel.app/assets/campaign/group-tank-sets.jpg</image:loc>
+      <image:title>BELL — Beauty in Motion | La Squad Bell RDC</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://bell-beauty-in-motion.vercel.app/assets/catalog/tz5112-10.jpeg?v=20261231</image:loc>
+      <image:title>Ensemble Short Zippé Sculptant — Bell RDC</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://bell-beauty-in-motion.vercel.app/assets/catalog/tz5529.jpeg?v=20261231</image:loc>
+      <image:title>Ensemble Dos Nu &amp; Capri — Bell RDC</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://bell-beauty-in-motion.vercel.app/assets/catalog/tz5112-9.jpeg?v=20261231</image:loc>
+      <image:title>Ensemble Zippé Évasé — Bell RDC</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://bell-beauty-in-motion.vercel.app/assets/catalog/flt2134-1.jpeg?v=20261231</image:loc>
+      <image:title>Robe Tennis Contrastée — Bell RDC</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://bell-beauty-in-motion.vercel.app/assets/catalog/tz5529-19.jpeg?v=20261231</image:loc>
+      <image:title>Ensemble Dos Nu Pantalon Large — Bell RDC</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://bell-beauty-in-motion.vercel.app/assets/catalog/tz8793-12.jpeg?v=20261231</image:loc>
+      <image:title>Ensemble Col Bateau &amp; Capri — Bell RDC</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://bell-beauty-in-motion.vercel.app/assets/catalog/tz5558.jpeg?v=20261231</image:loc>
+      <image:title>Ensemble Taille Rabattue Large — Bell RDC</image:title>
+    </image:image>
+  </url>
+</urlset>
