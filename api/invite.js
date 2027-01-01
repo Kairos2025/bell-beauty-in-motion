@@ -17,7 +17,7 @@ function isPreviewBot(req) {
 
 function getBaseUrl(req) {
   const proto = req.headers['x-forwarded-proto'] || 'https';
-  const host = req.headers['x-forwarded-host'] || req.headers.host || 'bell-beauty-in-motion.vercel.app';
+  const host = req.headers['x-forwarded-host'] || req.headers.host || 'bellrdc.com';
   return `${proto}://${host}`;
 }
 

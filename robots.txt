@@ -63,4 +63,4 @@ Disallow: /admin
 Disallow: /api/
 Disallow: /*.md$
 
-Sitemap: https://bell-beauty-in-motion.vercel.app/sitemap.xml
+Sitemap: https://bellrdc.com/sitemap.xml

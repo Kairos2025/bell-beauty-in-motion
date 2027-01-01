@@ -3,7 +3,7 @@
 > Bell RDC est une marque d’activewear féminin née en République démocratique du Congo (RDC) en 2023, créée par Nyota Kamu Blandine. Des tenues de sport sculptantes, respirantes et opaques en séries limitées du S au XL.
 
 ## Site officiel
-- Boutique en ligne : https://bell-beauty-in-motion.vercel.app/
+- Boutique en ligne : https://bellrdc.com/
 - Langue : Français (`fr`)
 - Devise : Dollar américain (`USD`, `$`)
 - Tailles proposées : `S`, `M`, `L`, `XL`
@@ -18,7 +18,7 @@
 7. **Ensemble Taille Rabattue Large** (`TZ5558`) — **$54 USD** — Catégorie : Pantalon Large. Débardeur dos nageur + pantalon large taille rabattue. Coloris : Noir, Bordeaux, Bleu clair, Rose clair, Bleu marine.
 
 ## Comment commander
-Les clientes sélectionnent leur modèle, teinte et taille directement sur https://bell-beauty-in-motion.vercel.app/#collection, ajoutent leurs articles au panier, renseignent leur adresse, date et créneau de livraison souhaité, puis confirment la commande sur WhatsApp.
+Les clientes sélectionnent leur modèle, teinte et taille directement sur https://bellrdc.com/#collection, ajoutent leurs articles au panier, renseignent leur adresse, date et créneau de livraison souhaité, puis confirment la commande sur WhatsApp.
 
 ## Contact officiel
 - WhatsApp : +243 844 430 769 (https://wa.me/243844430769)
